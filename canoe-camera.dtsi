@@ -1610,6 +1610,7 @@
 		label = "cpas";
 		arch-compat = "cpas_top";
 		reg-names = "cam_cpas_top", "cam_camnoc_nrt", "cam_camnoc_rt", "cam_camnoc_pdx", "cam_rpmh", "cam_cesta", "llcc_regbase";
+		reg-prop = "rw", "rw", "rw", "rw", "ro", "ro", "ro";
 		reg = <0x0 0x0900B000 0x0 0x1000>,
 			<0x0 0x09117000 0x0 0x10000>,
 			<0x0 0x09405000 0x0 0x10000>,
