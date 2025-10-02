@@ -2326,6 +2326,158 @@
 				};
 			};
 		};
+
+		qos-niu-node {
+			rt-camnoc-node {
+				camnoc-index = <1>;
+				rt-wr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR0>;
+					node-name = "RT0-TFE_FULL_DS4_DS16_PDAF_STATS";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x65555554>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666666>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1E40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-wr1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR1>;
+					node-name = "RT1-TFE_RAW_TFE_RDI_PDAF_RAW_AND_FD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x66555554>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666666>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1E40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-wr2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
+					node-name = "RT2-TFE_RAW_TFE_RDI_PDAF_RAW_AND_FD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x55554444>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666665>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1C40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-rd0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD0>;
+					node-name = "RT2-TFE_STATS_C2PA_IFE_LITE";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x0>;
+					qos-values-cells = <2>;
+				};
+			};
+
+			nrt-camnoc-node {
+				camnoc-index = <2>;
+				nrt-wr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR0>;
+					node-name = "NRT_WR0-OFE_UBWC_WR_SQPF_WR0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR1>;
+					node-name = "NRT_WR1-OFE_LINEAR_WR_CRE_WR";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
+					node-name = "NRT_WR2-IPE_IMAGE_WR_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr3 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR3>;
+					node-name = "NRT_WR3-IPE_STATS_WR_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD0>;
+					node-name = "NRT_RD0-CDM_IPE_SQPF_OFE_RD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD1>;
+					node-name = "NRT_RD1-CRE_RD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD2>;
+					node-name = "NRT_RD2-OFE_SQPF_RD_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd3 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD3>;
+					node-name = "NRT_RD3-OFE_RD_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd4 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD4>;
+					node-name = "NRT_RD4-IPE_RD_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd5 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD5>;
+					node-name = "NRT_RD5-IPE_RD_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rdwr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RDWR0>;
+					node-name = "NRT_RDWR0-JPEG_ENC_DMA_RD_WR";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x22>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+			};
+		};
 	};
 
 	cam_cdm_intf: qcom,cam-cdm-intf {
