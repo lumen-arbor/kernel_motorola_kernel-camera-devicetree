@@ -54,6 +54,11 @@ First Level Node - CAM CPAS device
   Value type: <string>
   Definition: Name of the register resources.
 
+- reg-prop
+  Usage: required
+  Value type: <string>
+  Definition: register address mapping properties(rw/ro).
+
 - reg
   Usage: required
   Value type: <u32>
