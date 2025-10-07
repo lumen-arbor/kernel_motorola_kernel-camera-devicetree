@@ -1,0 +1,1 @@
+dtbo-$(CONFIG_ARCH_ART)   := art-camera.dtbo
