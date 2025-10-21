@@ -1516,8 +1516,8 @@
 			<0x0 0x09548000 0x0 0x5000>;
 		reg-cam-base = <0xB000 0x117000 0x405000 0x415000 0x0bbf0000 0x09548000>;
 		interrupt-names = "cpas_camnoc_rt", "cpas_camnoc_nrt";
-		interrupts = <GIC_ESPI 335 IRQ_TYPE_EDGE_RISING>,
-					<GIC_ESPI 341 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <GIC_ESPI 341 IRQ_TYPE_EDGE_RISING>,
+					<GIC_ESPI 335 IRQ_TYPE_EDGE_RISING>;
 		camnoc-axi-min-ib-bw = <3000000000>;
 		cam-max-rt-axi-bw = <0x3 0x60447100>;
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
