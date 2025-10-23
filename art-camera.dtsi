@@ -1504,7 +1504,7 @@
 
 	cam_cpas: qcom,cam-cpas@900B000 {
 		cell-index = <0>;
-		compatible = "qcom,cam-cpas";
+		compatible = "qcom,cam-cpas1190";
 		label = "cpas";
 		arch-compat = "cpas_top";
 		reg-names = "cam_cpas_top", "cam_camnoc_nrt", "cam_camnoc_rt", "cam_camnoc_pdx", "cam_rpmh", "cam_cesta";
@@ -2333,7 +2333,9 @@
 		cell-index = <0>;
 		label = "cam-cdm-intf";
 		num-hw-cdm = <1>;
-		cdm-client-names = "vfe";
+		cdm-client-names = "vfe",
+			"jpegdma",
+			"jpegenc";
 		status = "ok";
 	};
 
