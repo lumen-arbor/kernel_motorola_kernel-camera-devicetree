@@ -3159,6 +3159,11 @@
 			<0 900000000 0 0>,
 			<0 1150000000 0 0>,
 			<0 1150000000 0 0>;
+		agg-clks =
+			<0 0>,
+			<1 CAM_COMMON_ICP_SRC_CLK>,
+			<0 0>,
+			<0 0>;
 		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
 			"turbo";
 		nrt-device;
@@ -3203,6 +3208,11 @@
 			<0 900000000 0 0>,
 			<0 1150000000 0 0>,
 			<0 1150000000 0 0>;
+		agg-clks =
+			<0 0>,
+			<1 CAM_COMMON_ICP_SRC_CLK>,
+			<0 0>,
+			<0 0>;
 		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
 			"turbo";
 		nrt-device;
