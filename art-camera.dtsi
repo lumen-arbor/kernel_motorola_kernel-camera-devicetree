@@ -1516,8 +1516,8 @@
 			<0x0 0x09548000 0x0 0x5000>;
 		reg-cam-base = <0xB000 0x117000 0x405000 0x415000 0x0bbf0000 0x09548000>;
 		interrupt-names = "cpas_camnoc_rt", "cpas_camnoc_nrt";
-		interrupts = <GIC_ESPI 335 IRQ_TYPE_EDGE_RISING>,
-					<GIC_ESPI 341 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <GIC_ESPI 341 IRQ_TYPE_EDGE_RISING>,
+					<GIC_ESPI 335 IRQ_TYPE_EDGE_RISING>;
 		camnoc-axi-min-ib-bw = <3000000000>;
 		cam-max-rt-axi-bw = <0x3 0x60447100>;
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -1784,24 +1784,48 @@
 					priority-lut-high-offset = <0x2C34>;
 				};
 
-				level1_nrt1_wr: level1-nrt1-wr {
+				level1_nrt0_wr: level1-nrt0-wr {
 					cell-index = <12>;
+					node-name = "level1-nrt0-wr";
+					parent-node = <&level2_nrt_wr>;
+					traffic-merge-type =
+					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
+				};
+
+				level1_nrt1_wr: level1-nrt1-wr {
+					cell-index = <13>;
 					node-name = "level1-nrt1-wr";
 					parent-node = <&level2_nrt_wr>;
 					traffic-merge-type =
 					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
 				};
 
+				level1_nrt1_rd: level1-nrt1-rd {
+					cell-index = <14>;
+					node-name = "level1-nrt1-rd";
+					parent-node = <&level2_nrt_rd>;
+					traffic-merge-type =
+					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
+				};
+
 				level1_nrt2_wr: level1-nrt2-wr {
-					cell-index = <13>;
+					cell-index = <15>;
 					node-name = "level1-nrt2-wr";
 					parent-node = <&level2_nrt_wr>;
 					traffic-merge-type =
 					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
 				};
 
+				level1_nrt2_rd: level1-nrt2-rd {
+					cell-index = <16>;
+					node-name = "level1-nrt2-rd";
+					parent-node = <&level2_nrt_rd>;
+					traffic-merge-type =
+					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
+				};
+
 				level1_nrt6_wr: level1-nrt6-wr {
-					cell-index = <14>;
+					cell-index = <17>;
 					node-name = "level1-nrt6-wr";
 					parent-node = <&level2_nrt_wr>;
 					traffic-merge-type =
@@ -1809,7 +1833,7 @@
 				};
 
 				level1_nrt6_rd: level1-nrt6-rd {
-					cell-index = <15>;
+					cell-index = <18>;
 					node-name = "level1-nrt6-rd";
 					parent-node = <&level2_nrt_rd>;
 					traffic-merge-type =
@@ -1817,15 +1841,23 @@
 				};
 
 				level1_nrt5_rd: level1-nrt5-rd {
-					cell-index = <16>;
+					cell-index = <19>;
 					node-name = "level1-nrt5-rd";
 					parent-node = <&level2_nrt_rd>;
 					traffic-merge-type =
 					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
 				};
 
+				level1_nrt3_rd: level1-nrt3-rd {
+					cell-index = <20>;
+					node-name = "level1-nrt3-rd";
+					parent-node = <&level2_nrt_rd>;
+					traffic-merge-type =
+					<CAM_CPAS_TRAFFIC_MERGE_SUM>;
+				};
+
 				level1_nrt4_rd: level1-nrt4-rd {
-					cell-index = <17>;
+					cell-index = <21>;
 					node-name = "level1-nrt4-rd";
 					parent-node = <&level2_nrt_rd>;
 					traffic-merge-type =
@@ -1836,11 +1868,9 @@
 			level0-nodes {
 				level-index = <0>;
 				ife0_full_yuv_pdaf_wr: ife0-full-yuv-pdaf-wr {
-					cell-index = <18>;
+					cell-index = <22>;
 					node-name = "ife0-full-yuv-pdaf-wr";
 					client-name = "ife0";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH1>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1853,11 +1883,9 @@
 				};
 
 				ife1_full_yuv_pdaf_wr: ife1-full-yuv-pdaf-wr {
-					cell-index = <19>;
+					cell-index = <23>;
 					node-name = "ife1-full-yuv-pdaf-wr";
 					client-name = "ife1";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH1>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1870,11 +1898,9 @@
 				};
 
 				ife2_full_yuv_pdaf_wr: ife2-full-yuv-pdaf-wr {
-					cell-index = <20>;
+					cell-index = <24>;
 					node-name = "ife2-full-yuv-pdaf-wr";
 					client-name = "ife2";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH1>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1887,11 +1913,9 @@
 				};
 
 				ife0_ds_wr: ife0-ds-wr {
-					cell-index = <21>;
+					cell-index = <25>;
 					node-name = "ife0-ds-wr";
 					client-name = "ife0";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH2>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1903,11 +1927,9 @@
 				};
 
 				ife1_ds_wr: ife1-ds-wr {
-					cell-index = <22>;
+					cell-index = <26>;
 					node-name = "ife1-ds-wr";
 					client-name = "ife1";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH2>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1919,11 +1941,9 @@
 				};
 
 				ife2_ds_wr: ife2-ds-wr {
-					cell-index = <23>;
+					cell-index = <27>;
 					node-name = "ife2-ds-wr";
 					client-name = "ife2";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH2>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1935,11 +1955,9 @@
 				};
 
 				ife0_rdi_raw_pdaf1_wr: ife0-rdi-raw-pdaf1-wr {
-					cell-index = <24>;
+					cell-index = <28>;
 					node-name = "ife0-rdi-raw-pdaf1-wr";
 					client-name = "ife0";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH3>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1959,11 +1977,9 @@
 				};
 
 				ife1_rdi_raw_pdaf1_wr: ife1-rdi-raw-pdaf1-wr {
-					cell-index = <25>;
+					cell-index = <29>;
 					node-name = "ife1-rdi-raw-pdaf1-wr";
 					client-name = "ife1";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH3>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -1983,11 +1999,9 @@
 				};
 
 				ife2_rdi_raw_pdaf1_wr: ife2-rdi-raw-pdaf1-wr {
-					cell-index = <26>;
+					cell-index = <30>;
 					node-name = "ife2-rdi-raw-pdaf1-wr";
 					client-name = "ife2";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH3>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2007,11 +2021,9 @@
 				};
 
 				ife3_rdi_stats_wr: ife3-rdi-stats-wr {
-					cell-index = <27>;
+					cell-index = <31>;
 					node-name = "ife3-rdi-stats-wr";
 					client-name = "ife3";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2024,11 +2036,9 @@
 				};
 
 				ife4_rdi_stats_wr: ife4-rdi-stats-wr {
-					cell-index = <28>;
+					cell-index = <32>;
 					node-name = "ife4-rdi-stats-wr";
 					client-name = "ife4";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2041,11 +2051,9 @@
 				};
 
 				ife0_pdaf_stats_wr: ife0-pdaf-stats-wr {
-					cell-index = <29>;
+					cell-index = <33>;
 					node-name = "ife0-pdaf-stats-wr";
 					client-name = "ife0";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH4>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2057,11 +2065,9 @@
 				};
 
 				ife1_pdaf_stats_wr: ife1-pdaf-stats-wr {
-					cell-index = <30>;
+					cell-index = <34>;
 					node-name = "ife1-pdaf-stats-wr";
 					client-name = "ife1";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH4>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2073,11 +2079,9 @@
 				};
 
 				ife2_pdaf_stats_wr: ife2-pdaf-stats-wr {
-					cell-index = <31>;
+					cell-index = <35>;
 					node-name = "ife2-pdaf-stats-wr";
 					client-name = "ife2";
-					traffic-data =
-					<CAM_CPAS_PATH_DATA_IFE_PATH4>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
 					constituent-paths =
@@ -2089,7 +2093,7 @@
 				};
 
 				rt_cdm0_all_rd: rt-cdm0-all-rd {
-					cell-index = <32>;
+					cell-index = <36>;
 					node-name = "rt-cdm0-all-rd";
 					client-name = "rt-cdm0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2099,7 +2103,7 @@
 				};
 
 				rt_cdm1_all_rd: rt-cdm1-all-rd {
-					cell-index = <33>;
+					cell-index = <37>;
 					node-name = "rt-cdm1-all-rd";
 					client-name = "rt-cdm1";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2109,7 +2113,7 @@
 				};
 
 				rt_cdm2_all_rd: rt-cdm2-all-rd {
-					cell-index = <34>;
+					cell-index = <38>;
 					node-name = "rt-cdm2-all-rd";
 					client-name = "rt-cdm2";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2119,7 +2123,7 @@
 				};
 
 				rt_cdm3_all_rd: rt-cdm3-all-rd {
-					cell-index = <35>;
+					cell-index = <39>;
 					node-name = "rt-cdm3-all-rd";
 					client-name = "rt-cdm3";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2129,7 +2133,7 @@
 				};
 
 				rt_cdm4_all_rd: rt-cdm4-all-rd {
-					cell-index = <36>;
+					cell-index = <40>;
 					node-name = "rt-cdm4-all-rd";
 					client-name = "rt-cdm4";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2139,7 +2143,7 @@
 				};
 
 				ipe0_all_wr: ipe0-all-wr {
-					cell-index = <37>;
+					cell-index = <41>;
 					node-name = "ipe0-all-wr";
 					client-name = "ipe0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2154,29 +2158,29 @@
 				};
 
 				ipe0_ref_rd: ipe0-ref-rd {
-					cell-index = <38>;
+					cell-index = <42>;
 					node-name = "ipe0-ref-rd";
 					client-name = "ipe0";
 					traffic-data =
 					<CAM_CPAS_PATH_DATA_IPE_RD_REF>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
-					parent-node = <&level2_nrt_rd>;
+					parent-node = <&level1_nrt4_rd>;
 				};
 
 				ipe0_in_rd: ipe0-in-rd {
-					cell-index = <39>;
+					cell-index = <43>;
 					node-name = "ipe0-in-rd";
 					client-name = "ipe0";
 					traffic-data =
 					<CAM_CPAS_PATH_DATA_IPE_RD_IN>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
-					parent-node = <&level2_nrt_rd>;
+					parent-node = <&level1_nrt5_rd>;
 				};
 
 				jpeg_enc0_all_wr: jpeg-enc0-all-wr {
-					cell-index = <40>;
+					cell-index = <44>;
 					node-name = "jpeg-enc0-all-wr";
 					client-name = "jpeg-enc0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2186,7 +2190,7 @@
 				};
 
 				jpeg_dma0_all_wr: jpeg-dma0-all-wr {
-					cell-index = <41>;
+					cell-index = <45>;
 					node-name = "jpeg-dma0-all-wr";
 					client-name = "jpeg-dma0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2196,7 +2200,7 @@
 				};
 
 				jpeg_enc0_all_rd: jpeg0-enc0-all-rd {
-					cell-index = <42>;
+					cell-index = <46>;
 					node-name = "jpeg-enc0-rd";
 					client-name = "jpeg-enc0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2206,7 +2210,7 @@
 				};
 
 				jpeg_dma0_all_rd: jpeg0-dma0-all-rd {
-					cell-index = <43>;
+					cell-index = <47>;
 					node-name = "jpeg-dma0-rd";
 					client-name = "jpeg-dma0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2216,7 +2220,7 @@
 				};
 
 				icp0_all_rd: icp0-all-rd {
-					cell-index = <44>;
+					cell-index = <48>;
 					node-name = "icp0-all-rd";
 					client-name = "icp0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2226,7 +2230,7 @@
 				};
 
 				icp1_all_rd: icp1-all-rd {
-					cell-index = <45>;
+					cell-index = <49>;
 					node-name = "icp1-all-rd";
 					client-name = "icp1";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
@@ -2236,7 +2240,7 @@
 				};
 
 				ofe0_linear_wr: ofe0-linear-wr {
-					cell-index = <46>;
+					cell-index = <50>;
 					node-name = "ofe0-linear-wr";
 					client-name = "ofe0";
 					traffic-data =
@@ -2249,11 +2253,11 @@
 					CAM_CPAS_PATH_DATA_OFE_WR_PDI
 					CAM_CPAS_PATH_DATA_OFE_WR_RAW
 					CAM_CPAS_PATH_DATA_OFE_WR_STATS>;
-					parent-node = <&level1_nrt2_wr>;
+					parent-node = <&level1_nrt1_wr>;
 				};
 
 				ofe0_in_rd: ofe0-in-rd {
-					cell-index = <47>;
+					cell-index = <51>;
 					node-name = "ofe0-in-rd";
 					client-name = "ofe0";
 					traffic-data =
@@ -2261,14 +2265,26 @@
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
 					constituent-paths =
-					<CAM_CPAS_PATH_DATA_OFE_RD_EXT
-					CAM_CPAS_PATH_DATA_OFE_RD_INT_PDI
+					<CAM_CPAS_PATH_DATA_OFE_RD_INT_PDI
 					CAM_CPAS_PATH_DATA_OFE_RD_INT_HDR>;
-					parent-node = <&level1_nrt4_rd>;
+					parent-node = <&level1_nrt2_rd>;
+				};
+
+				ofe0_in_rd1: ofe0-in-rd1 {
+					cell-index = <52>;
+					node-name = "ofe0-in-rd1";
+					client-name = "ofe0";
+					traffic-data =
+					<CAM_CPAS_PATH_DATA_ALL>;
+					traffic-transaction-type =
+					<CAM_CPAS_TRANSACTION_READ>;
+					constituent-paths =
+					<CAM_CPAS_PATH_DATA_OFE_RD_EXT>;
+					parent-node = <&level1_nrt3_rd>;
 				};
 
 				ofe0_ubwc_wr: ofe0-ubwc-wr {
-					cell-index = <48>;
+					cell-index = <53>;
 					node-name = "ofe0-ubwc-wr";
 					client-name = "ofe0";
 					traffic-data =
@@ -2280,49 +2296,201 @@
 					CAM_CPAS_PATH_DATA_OFE_WR_DISP
 					CAM_CPAS_PATH_DATA_OFE_WR_IDEALRAW
 					CAM_CPAS_PATH_DATA_OFE_WR_HDR_LTM>;
-					parent-node = <&level1_nrt1_wr>;
+					parent-node = <&level1_nrt0_wr>;
 				};
 
 				cpp_rd: cpp-rd {
-					cell-index = <49>;
+					cell-index = <54>;
 					node-name = "cpp-rd";
 					client-name = "cpp0";
 					traffic-data =
 					<CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
-					parent-node = <&level1_nrt4_rd>;
+					parent-node = <&level1_nrt2_rd>;
 				};
 
 				cpp_wr: cpp-wr {
-					cell-index = <50>;
+					cell-index = <55>;
 					node-name = "cpp-wr";
 					client-name = "cpp0";
 					traffic-data =
 					<CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
-					parent-node = <&level1_nrt1_wr>;
+					parent-node = <&level1_nrt0_wr>;
 				};
 
 				cre0_all_wr: cre0-all-wr {
-					cell-index = <51>;
+					cell-index = <56>;
 					node-name = "cre0-all-wr";
 					client-name = "cre0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_WRITE>;
-					parent-node = <&level1_nrt2_wr>;
+					parent-node = <&level1_nrt1_wr>;
 				};
 
 				cre0_all_rd: cre0-all-rd {
-					cell-index = <52>;
+					cell-index = <57>;
 					node-name = "cre0-all-rd";
 					client-name = "cre0";
 					traffic-data = <CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
 					<CAM_CPAS_TRANSACTION_READ>;
-					parent-node = <&level1_nrt5_rd>;
+					parent-node = <&level1_nrt1_rd>;
+				};
+			};
+		};
+
+		qos-niu-node {
+			rt-camnoc-node {
+				camnoc-index = <1>;
+				rt-wr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR0>;
+					node-name = "RT0-TFE_FULL_DS4_DS16_PDAF_STATS";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x65555554>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666666>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1E40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-wr1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR1>;
+					node-name = "RT1-TFE_RAW_TFE_RDI_PDAF_RAW_AND_FD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x66555554>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666666>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1E40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-wr2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
+					node-name = "RT2-TFE_RAW_TFE_RDI_PDAF_RAW_AND_FD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x55554444>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x66666665>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1C40>,
+						<CAM_CPAS_NIU_REG_INDEX_DANGER_LUT 0xFF00>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFF0F>;
+					qos-values-cells = <2>;
+				};
+
+				rt-rd0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD0>;
+					node-name = "RT2-TFE_STATS_C2PA_IFE_LITE";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x0>;
+					qos-values-cells = <2>;
+				};
+			};
+
+			nrt-camnoc-node {
+				camnoc-index = <2>;
+				nrt-wr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR0>;
+					node-name = "NRT_WR0-OFE_UBWC_WR_SQPF_WR0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR1>;
+					node-name = "NRT_WR1-OFE_LINEAR_WR_CRE_WR";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
+					node-name = "NRT_WR2-IPE_IMAGE_WR_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-wr3 {
+					niu-index = <CAM_CPAS_NIU_INDEX_WR3>;
+					node-name = "NRT_WR3-IPE_STATS_WR_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD0>;
+					node-name = "NRT_RD0-CDM_IPE_SQPF_OFE_RD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd1 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD1>;
+					node-name = "NRT_RD1-CRE_RD";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd2 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD2>;
+					node-name = "NRT_RD2-OFE_SQPF_RD_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd3 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD3>;
+					node-name = "NRT_RD3-OFE_RD_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd4 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD4>;
+					node-name = "NRT_RD4-IPE_RD_0";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rd5 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RD5>;
+					node-name = "NRT_RD5-IPE_RD_1";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
+				};
+
+				nrt-rdwr0 {
+					niu-index = <CAM_CPAS_NIU_INDEX_RDWR0>;
+					node-name = "NRT_RDWR0-JPEG_ENC_DMA_RD_WR";
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x22>,
+						<CAM_CPAS_NIU_REG_INDEX_SAFE_LUT 0xFFFF>;
+					qos-values-cells = <2>;
 				};
 			};
 		};
