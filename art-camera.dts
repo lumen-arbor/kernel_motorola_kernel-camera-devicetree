@@ -18,7 +18,9 @@
 	compatible = "qcom,art", "qcom,art-rcm", "qcom,artp",
 		"qcom,artp-rcm", "qcom,art-qrd", "qcom,art-cdp",
 		"qcom,artp-cdp", "qcom,art-mtp", "qcom,art-atp",
-		"qcom,artp-atp", "qcom,mtp";
+		"qcom,artp-atp", "qcom,mtp", "qcom,artp-mtp", "qcom,omtp",
+		"qcom,artp-omtp", "qcom,art-omtp", "qcom,rcm", "qcom,artp-qrd",
+		"qcom,qrd";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
 	qcom,board-id = <0 0>;
 };
