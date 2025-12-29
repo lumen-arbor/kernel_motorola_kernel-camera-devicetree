@@ -777,9 +777,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L1I>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 920000>;
-		rgltr-load-current = <0 16780 101540>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 920000>;
+		rgltr-load-current = <16780 101540>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy0_clk",
@@ -812,9 +812,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L1I>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 920000>;
-		rgltr-load-current = <0 16780 101540>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 920000>;
+		rgltr-load-current = <16780 101540>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy1_clk",
@@ -847,9 +847,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L4D>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 912000>;
-		rgltr-load-current = <0 16780 105250>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 912000>;
+		rgltr-load-current = <16780 105250>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy2_clk",
@@ -882,9 +882,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L1I>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 920000>;
-		rgltr-load-current = <0 16780 101540>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 920000>;
+		rgltr-load-current = <16780 101540>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy3_clk",
@@ -917,9 +917,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L4D>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 912000>;
-		rgltr-load-current = <0 16780 105250>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 912000>;
+		rgltr-load-current = <16780 105250>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy4_clk",
@@ -952,9 +952,9 @@
 		csi-vdd-1p2-supply = <&L3D>;
 		csi-vdd-0p9-supply = <&L1I>;
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <0 1200000 880000>;
-		rgltr-max-voltage = <0 1256000 920000>;
-		rgltr-load-current = <0 16780 101540>;
+		rgltr-min-voltage = <1200000 880000>;
+		rgltr-max-voltage = <1256000 920000>;
+		rgltr-load-current = <16780 101540>;
 		shared-clks = <1 0 0 0>;
 		clock-names = "cphy_rx_clk_src",
 			"csiphy5_clk",
