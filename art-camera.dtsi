@@ -1366,7 +1366,7 @@
 						/* Length: 0x200000 */
 						iova-region-len = <0x0 0x200000>;
 						iova-region-id = <0x3>;
-						phy-addr = <0xd79C0000>;
+						phy-addr = <0xd7a00000>;
 					};
 				};
 
@@ -1397,7 +1397,7 @@
 						/* Length: 0x200000 */
 						iova-region-len = <0x0 0x200000>;
 						iova-region-id = <0x3>;
-						phy-addr = <0xd79C0000>;
+						phy-addr = <0xd7a00000>;
 					};
 				};
 
