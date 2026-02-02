@@ -20,5 +20,5 @@
 	compatible = "qcom,art", "qcom,artp", "qcom,art-qrd",
 		"qcom,artp-qrd", "qcom,qrd";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
-	qcom,board-id = <11 0>, <0x1000B 0>, <0x2000B 0>;
+	qcom,board-id = <0x2000B 0>;
 };
