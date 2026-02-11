@@ -1637,17 +1637,6 @@
 			"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4",
 			"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
 			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
-		enable-smart-qos;
-		enable-cam-drv = <(CAM_DDR_DRV | CAM_CLK_DRV)>;
-		rt-wr-priority-min = <4>;
-		rt-wr-priority-max = <5>;
-		rt-wr-priority-clamp = <6>;
-		rt-wr-slope-factor = <70>;
-		rt-wr-leaststressed-clamp-threshold = <10>;
-		rt-wr-moststressed-clamp-threshold = <6>;
-		rt-wr-highstress-indicator-threshold = <50>;
-		rt-wr-lowstress-indicator-threshold = <0>;
-		rt-wr-bw-ratio-scale-factor = <1>;
 		status = "ok";
 
 		camera-bus-nodes {
