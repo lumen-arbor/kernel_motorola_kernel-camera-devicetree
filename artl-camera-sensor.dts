@@ -16,9 +16,11 @@
 
 #include "art-camera-sensor.dtsi"
 / {
-	model = "Qualcomm Technologies, Inc. ArtL MTP";
-	compatible = "qcom,art-mtp", "qcom,artl-mtp", "qcom,mtp", "qcom,artl", "qcom,pebble";
+	model = "Qualcomm Technologies, Inc. ArtL MTP+ RCM";
+	compatible = "qcom,art-mtp", "qcom,artl-mtp", "qcom,mtp", "qcom,artl", "qcom,pebble",
+		"qcom,art-rcm", "qcom,artl-rcm", "qcom,rcm";
 	qcom,msm-id = <755 0x10000>;
-	qcom,board-id = <8 0>, <0x10108 0x0>, <0x20008 0x0>,
-		<0x10208 0x0>, <0x10008 0x0>, <0x30108 0x0>, <0x30008 0x0>;
+	qcom,board-id = <8 0>, <21 0>, <0x10108 0x0>, <0x20008 0x0>,
+		<0x10208 0x0>, <0x10008 0x0>, <0x30108 0x0>, <0x30008 0x0>,
+		<0x10015 0x0>, <0x20015 0x0>;
 };
