@@ -1678,6 +1678,7 @@
 		sys-cache-names = "ofe_ip", "ipe_rt_ip", "ipe_srt_ip", "ipe_rt_rf", "ipe_srt_rf", "ipe_stripe_overlap_srt", "ipe_stripe_overlap_rt", "ofe_stripe_overlap";
 		sys-cache-uids = <71 72 72 74 75 92 92 93>;
 		sys-cache-concur = <1 1 1 0 0 1 1 1>;
+		enable-cam-drv = <(CAM_DDR_DRV | CAM_CLK_DRV)>;
 		status = "ok";
 
 		camera-bus-nodes {
