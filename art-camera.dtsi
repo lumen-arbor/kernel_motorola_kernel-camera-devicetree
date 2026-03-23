@@ -1470,8 +1470,9 @@
 
 		msm_cam_smmu_cdm: msm_cam_smmu_cdm {
 			compatible = "qcom,msm-cam-smmu-cb";
-			iommus = <&apps_smmu 0x1460 0x00>;
-			cam-smmu-label = "rt-cdm";
+			iommus = <&apps_smmu 0x1460 0x00>,
+				<&apps_smmu 0x1600 0x00>;
+			cam-smmu-label = "rt-cdm", "pp-cdm";
 			qcom,iommu-faults = "stall-disable", "non-fatal";
 			dma-coherent;
 			multiple-client-devices;
@@ -1481,7 +1482,7 @@
 					<&msm_cam_smmu_cdm 0x0 0xfff00000 0xf 0x00100000>;
 			};
 
-			rt_cdm_iova_mem_map: iova-mem-map {
+			cdm_iova_mem_map: iova-mem-map {
 				iova-mem-region-io {
 					iova-region-name = "io";
 					/* 1 MB pad for start */
@@ -1489,6 +1490,41 @@
 					/* 1 MB pad for end */
 					iova-region-len = <0x0 0xffe00000>;
 					iova-region-id = <0x3>;
+					status = "ok";
+				};
+			};
+		};
+
+		msm_cam_smmu_pp: msm_cam_smmu_pp {
+			compatible = "qcom,msm-cam-smmu-cb";
+			iommus = <&apps_smmu 0x15e0 0x00>;
+			qcom,iommu-faults = "non-fatal";
+			dma-coherent;
+			cam-smmu-label = "cam-custom-pp";
+			multiple-client-devices;
+			memory-region = <&cam_smmu_pp_resv_region>;
+
+			cam_smmu_pp_resv_region: cam_smmu_pp_resv_region {
+				iommu-addresses = <&msm_cam_smmu_pp 0x0 0x0 0x0 0x100000>,
+					<&msm_cam_smmu_pp 0xf 0xfff00000 0x0 0x100000>;
+			};
+
+			pp_iova_mem_map: iova-mem-map {
+				/* Shared region (~1GB) */
+				iova-mem-region-shared {
+					iova-region-name  = "shared";
+					iova-region-start = <0x0 0x00100000>;
+					iova-region-len   = <0x0 0x40000000>;
+					iova-region-id    = <0x1>;
+					status = "ok";
+				};
+
+				/* IO region (~63GB) */
+				iova-mem-region-io {
+					iova-region-name  = "io";
+					iova-region-start = <0x0 0x40100000>;
+					iova-region-len   = <0xf 0xbfe00000>;
+					iova-region-id    = <0x3>;
 					status = "ok";
 				};
 			};
@@ -1636,12 +1672,13 @@
 			"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4", "csiphy5",
 			"cci0", "cci1", "cci2", "csid0", "csid1", "csid2", "csid3", "csid4",
 			"ife0", "ife1", "ife2", "ife3", "ife4",
-			"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4",
+			"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4", "pp-cdm0",
 			"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
 			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
 		sys-cache-names = "ofe_ip", "ipe_rt_ip", "ipe_srt_ip", "ipe_rt_rf", "ipe_srt_rf", "ipe_stripe_overlap_srt", "ipe_stripe_overlap_rt", "ofe_stripe_overlap";
 		sys-cache-uids = <71 72 72 74 75 92 92 93>;
 		sys-cache-concur = <1 1 1 0 0 1 1 1>;
+		enable-cam-drv = <(CAM_DDR_DRV | CAM_CLK_DRV)>;
 		status = "ok";
 
 		camera-bus-nodes {
@@ -2312,7 +2349,7 @@
 					traffic-data =
 					<CAM_CPAS_PATH_DATA_ALL>;
 					traffic-transaction-type =
-					<CAM_CPAS_TRANSACTION_READ>;
+					<CAM_CPAS_TRANSACTION_WRITE>;
 					parent-node = <&level1_nrt0_wr>;
 				};
 
@@ -2432,29 +2469,65 @@
 				nrt-rd2 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD2>;
 					node-name = "NRT_RD2-OFE_SQPF_RD_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-cond-lowsvsd2 =
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x39393939>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x39393939>;
+					qos-values-cond-lowsvsd2-cells = <2>;
 				};
 
 				nrt-rd3 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD3>;
 					node-name = "NRT_RD3-OFE_RD_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-cond-lowsvsd2 =
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x47474747>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x47474747>;
+					qos-values-cond-lowsvsd2-cells = <2>;
 				};
 
 				nrt-rd4 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD4>;
 					node-name = "NRT_RD4-IPE_RD_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-cond-lowsvsd2 =
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x32323232>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x32323232>;
+					qos-values-cond-lowsvsd2-cells = <2>;
 				};
 
 				nrt-rd5 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD5>;
 					node-name = "NRT_RD5-IPE_RD_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-cond-lowsvsd2 =
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x49494949>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x49494949>;
+					qos-values-cond-lowsvsd2-cells = <2>;
 				};
 
 				nrt-rdwr0 {

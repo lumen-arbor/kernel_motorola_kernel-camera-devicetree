@@ -83,7 +83,7 @@
 	};
 
 
-	qcom,cam-sensor1 {
+	sensor_UW: qcom,cam-sensor1 {
 		cell-index = <1>;
 		compatible = "qcom,cam-sensor";
 		csiphy-sd-index = <1>;
@@ -182,7 +182,7 @@
 		status = "ok";
 	};
 
-	qcom,cam-sensor3 {
+	sensor_tele: qcom,cam-sensor3 {
 		cell-index = <3>;
 		reg = <0x10>;
 		compatible = "qcom,cam-i2c-sensor";
@@ -259,7 +259,7 @@
 		status = "ok";
 	};
 
-	 qcom,cam-sensor4 {
+	sensor_asc_front: qcom,cam-sensor4 {
 		cell-index = <4>;
 		reg = <0x22>;
 		compatible = "qcom,cam-i2c-sensor";
@@ -370,7 +370,7 @@
 		status = "ok";
 	};
 
-	qcom,cam-sensor@1A,360A18C0000 {
+	sensor_wide: qcom,cam-sensor@1A,360A18C0000 {
 		cell-index = <2>;
 		reg = <0x1A 0x360 0xA18C0000>;
 		assigned-address = <0xa>;
