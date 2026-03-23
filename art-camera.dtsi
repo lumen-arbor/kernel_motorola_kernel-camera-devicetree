@@ -1612,14 +1612,19 @@
 		src-clock-name = "camnoc_rt_axi_clk_src";
 		domain-id-support-clks = "ife_lite_csid_clk",
 			"ife_lite_ahb", "csid_clk_src", "csid_clk";
+		tracenoc-support-clks = "cam_cc_qdss_debug_clk",
+			"cam_cc_tracenoc_tpdm_1_cmb_clk";
 		clock-names-option = "ife_lite_csid_clk",
-			"ife_lite_ahb", "csid_clk_src", "csid_clk";
+			"ife_lite_ahb", "csid_clk_src", "csid_clk",
+			"cam_cc_qdss_debug_clk", "cam_cc_tracenoc_tpdm_1_cmb_clk";
 		clocks-option = <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
 			<&camcc CAM_CC_IFE_LITE_AHB_CLK>,
 			<&camcc CAM_CC_CSID_CLK_SRC>,
-			<&camcc CAM_CC_CSID_CLK>;
+			<&camcc CAM_CC_CSID_CLK>,
+			<&camcc CAM_CC_QDSS_DEBUG_CLK>,
+			<&camcc CAM_CC_TRACENOC_TPDM_1_CMB_CLK>;
 		clock-rates-option = <400000000>,
-			<0>, <0>, <0>, <0>;
+			<0>, <0>, <0>, <0>, <0>, <0>;
 		shared-clks-option = <0 0 0 1 0>;
 		control-camnoc-axi-clk;
 		camnoc-bus-width = <32>;
@@ -1655,7 +1660,7 @@
 			"ife0", "ife1", "ife2", "ife3", "ife4",
 			"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4", "pp-cdm0",
 			"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
-			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
+			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0", "cam-tracenoc0";
 		sys-cache-names = "ofe_ip", "ipe_rt_ip", "ipe_srt_ip", "ipe_rt_rf", "ipe_srt_rf", "ipe_stripe_overlap_srt", "ipe_stripe_overlap_rt", "ofe_stripe_overlap";
 		sys-cache-uids = <71 72 72 74 75 92 92 93>;
 		sys-cache-concur = <1 1 1 0 0 1 1 1>;
