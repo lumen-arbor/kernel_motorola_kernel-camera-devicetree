@@ -1627,15 +1627,14 @@
 		domain-id = <CAM_CPAS_SECURE_DOMAIN 16>,
 			<CAM_CPAS_NON_SECURE_DOMAIN 0>;
 		cam-icc-path-names = "cam_ahb";
-		interconnect-names = "cam_ahb",
+		interconnect-names =
 			"cam_hf_0",
 			"cam_ife_0_drv",
 			"cam_ife_1_drv",
 			"cam_ife_2_drv",
 			"cam_sf_0",
 			"cam_sf_icp";
-		interconnects = <&gem_noc MASTER_APPSS_PROC
-				&config_noc SLAVE_CAMERA_CFG>,
+		interconnects =
 			<&mmss_noc MASTER_CAMNOC_HF
 				&mc_virt SLAVE_EBI1>,
 			<&mmss_noc MASTER_CAMNOC_HF_CAM_IFE_0
@@ -1649,24 +1648,6 @@
 			<&mmss_noc MASTER_CAMNOC_NRT_ICP_SF
 				&mc_virt SLAVE_EBI1>;
 		rpmh-bcm-info = <13 0x4 0x800 0 4>;
-		cam-ahb-num-cases = <8>;
-		cam-ahb-bw-KBps =
-			<0 0>, <0 76800>, <0 76800>, <0 150000>, <0 150000>,
-			<0 300000>, <0 300000>, <0 300000>;
-		vdd-corners = <RPMH_REGULATOR_LEVEL_RETENTION
-			RPMH_REGULATOR_LEVEL_MIN_SVS
-			RPMH_REGULATOR_LEVEL_LOW_SVS
-			RPMH_REGULATOR_LEVEL_SVS
-			RPMH_REGULATOR_LEVEL_SVS_L1
-			RPMH_REGULATOR_LEVEL_NOM
-			RPMH_REGULATOR_LEVEL_NOM_L1
-			RPMH_REGULATOR_LEVEL_NOM_L2
-			RPMH_REGULATOR_LEVEL_TURBO
-			RPMH_REGULATOR_LEVEL_TURBO_L1>;
-		vdd-corner-ahb-mapping = "suspend", "lowsvs",
-			"lowsvs", "svs", "svs_l1",
-			"nominal", "nominal", "nominal",
-			"turbo", "turbo";
 		client-id-based;
 		client-names =
 			"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4", "csiphy5",
