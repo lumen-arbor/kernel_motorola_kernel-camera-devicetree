@@ -8,12 +8,21 @@ dtbo-$(CONFIG_ARCH_ART)   += art-camera.dtbo \
 	artl-camera.dtbo \
 	arth-camera.dtbo \
 	pebble-camera.dtbo
+CONFIG_YES=y
+
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),$(CONFIG_YES))
+dtbo-$(CONFIG_ARCH_ART)  := art-camera.dtbo
+
+dtbo-$(CONFIG_WUKONG_DTB) += art-camera-sensor-wukong-evb.dtbo
+
+else
 dtbo-$(CONFIG_ARCH_ART)   += art-camera-sensor.dtbo \
 	art-camera-sensor-qrd.dtbo  \
 	artl-camera-sensor.dtbo     \
 	artl-camera-sensor-qrd.dtbo \
 	arth-camera-sensor.dtbo     \
 	pebble-camera-sensor.dtbo
+endif # end of CONFIG_MMI_DEVICE_DTBS
 
 dtbo-$(CONFIG_ARCH_COAST)  += coast-camera.dtbo \
 	coast-camera-sensor-mtp.dtbo \
