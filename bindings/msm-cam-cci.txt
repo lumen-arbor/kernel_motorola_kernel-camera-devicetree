@@ -398,6 +398,12 @@ Image sensor node contains properties of camera image sensor
   Definition: A boolean flag to indicate the target being used as a I3C as
 	well as I2C target on a I3C bus.
 
+- i3c-target-init-i2c
+  Usage: required for I3C target with I2C initial status
+  Value type: <boolean>
+  Definition: A boolean flag to indicate the target being waked as a I2C target
+	initially and need to send I2C->I3C activate commands to let it run into I3C status.
+
 - regulator-names
   Usage: required
   Value type: <string>
