@@ -1612,14 +1612,19 @@
 		src-clock-name = "camnoc_rt_axi_clk_src";
 		domain-id-support-clks = "ife_lite_csid_clk",
 			"ife_lite_ahb", "csid_clk_src", "csid_clk";
+		tracenoc-support-clks = "cam_cc_qdss_debug_clk",
+			"cam_cc_tracenoc_tpdm_1_cmb_clk";
 		clock-names-option = "ife_lite_csid_clk",
-			"ife_lite_ahb", "csid_clk_src", "csid_clk";
+			"ife_lite_ahb", "csid_clk_src", "csid_clk",
+			"cam_cc_qdss_debug_clk", "cam_cc_tracenoc_tpdm_1_cmb_clk";
 		clocks-option = <&camcc CAM_CC_IFE_LITE_CSID_CLK>,
 			<&camcc CAM_CC_IFE_LITE_AHB_CLK>,
 			<&camcc CAM_CC_CSID_CLK_SRC>,
-			<&camcc CAM_CC_CSID_CLK>;
+			<&camcc CAM_CC_CSID_CLK>,
+			<&camcc CAM_CC_QDSS_DEBUG_CLK>,
+			<&camcc CAM_CC_TRACENOC_TPDM_1_CMB_CLK>;
 		clock-rates-option = <400000000>,
-			<0>, <0>, <0>, <0>;
+			<0>, <0>, <0>, <0>, <0>, <0>;
 		shared-clks-option = <0 0 0 1 0>;
 		control-camnoc-axi-clk;
 		camnoc-bus-width = <32>;
@@ -1627,15 +1632,14 @@
 		domain-id = <CAM_CPAS_SECURE_DOMAIN 16>,
 			<CAM_CPAS_NON_SECURE_DOMAIN 0>;
 		cam-icc-path-names = "cam_ahb";
-		interconnect-names = "cam_ahb",
+		interconnect-names =
 			"cam_hf_0",
 			"cam_ife_0_drv",
 			"cam_ife_1_drv",
 			"cam_ife_2_drv",
 			"cam_sf_0",
 			"cam_sf_icp";
-		interconnects = <&gem_noc MASTER_APPSS_PROC
-				&config_noc SLAVE_CAMERA_CFG>,
+		interconnects =
 			<&mmss_noc MASTER_CAMNOC_HF
 				&mc_virt SLAVE_EBI1>,
 			<&mmss_noc MASTER_CAMNOC_HF_CAM_IFE_0
@@ -1649,24 +1653,6 @@
 			<&mmss_noc MASTER_CAMNOC_NRT_ICP_SF
 				&mc_virt SLAVE_EBI1>;
 		rpmh-bcm-info = <13 0x4 0x800 0 4>;
-		cam-ahb-num-cases = <8>;
-		cam-ahb-bw-KBps =
-			<0 0>, <0 76800>, <0 76800>, <0 150000>, <0 150000>,
-			<0 300000>, <0 300000>, <0 300000>;
-		vdd-corners = <RPMH_REGULATOR_LEVEL_RETENTION
-			RPMH_REGULATOR_LEVEL_MIN_SVS
-			RPMH_REGULATOR_LEVEL_LOW_SVS
-			RPMH_REGULATOR_LEVEL_SVS
-			RPMH_REGULATOR_LEVEL_SVS_L1
-			RPMH_REGULATOR_LEVEL_NOM
-			RPMH_REGULATOR_LEVEL_NOM_L1
-			RPMH_REGULATOR_LEVEL_NOM_L2
-			RPMH_REGULATOR_LEVEL_TURBO
-			RPMH_REGULATOR_LEVEL_TURBO_L1>;
-		vdd-corner-ahb-mapping = "suspend", "lowsvs",
-			"lowsvs", "svs", "svs_l1",
-			"nominal", "nominal", "nominal",
-			"turbo", "turbo";
 		client-id-based;
 		client-names =
 			"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4", "csiphy5",
@@ -1674,7 +1660,7 @@
 			"ife0", "ife1", "ife2", "ife3", "ife4",
 			"ipe0", "rt-cdm0", "rt-cdm1", "rt-cdm2", "rt-cdm3", "rt-cdm4", "pp-cdm0",
 			"cam-cdm-intf0", "icp0", "icp1", "ofe0", "cre0",
-			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0";
+			"jpeg-dma0", "jpeg-enc0", "tpg13", "tpg14", "tpg15", "cpp0", "cam-tracenoc0";
 		sys-cache-names = "ofe_ip", "ipe_rt_ip", "ipe_srt_ip", "ipe_rt_rf", "ipe_srt_rf", "ipe_stripe_overlap_srt", "ipe_stripe_overlap_rt", "ofe_stripe_overlap";
 		sys-cache-uids = <71 72 72 74 75 92 92 93>;
 		sys-cache-concur = <1 1 1 0 0 1 1 1>;
@@ -2424,29 +2410,49 @@
 				nrt-wr0 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR0>;
 					node-name = "NRT_WR0-OFE_UBWC_WR_SQPF_WR0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-wr1 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR1>;
 					node-name = "NRT_WR1-OFE_LINEAR_WR_CRE_WR";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-wr2 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
 					node-name = "NRT_WR2-IPE_IMAGE_WR_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-wr3 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR3>;
 					node-name = "NRT_WR3-IPE_STATS_WR_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-rd0 {
@@ -2469,11 +2475,19 @@
 				nrt-rd2 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD2>;
 					node-name = "NRT_RD2-OFE_SQPF_RD_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 
 					qos-values-cond-lowsvsd2 =
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
@@ -2485,11 +2499,19 @@
 				nrt-rd3 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD3>;
 					node-name = "NRT_RD3-OFE_RD_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 
 					qos-values-cond-lowsvsd2 =
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
@@ -2501,11 +2523,19 @@
 				nrt-rd4 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD4>;
 					node-name = "NRT_RD4-IPE_RD_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 
 					qos-values-cond-lowsvsd2 =
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
@@ -2517,11 +2547,19 @@
 				nrt-rd5 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD5>;
 					node-name = "NRT_RD5-IPE_RD_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
+						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 
 					qos-values-cond-lowsvsd2 =
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x2>,
