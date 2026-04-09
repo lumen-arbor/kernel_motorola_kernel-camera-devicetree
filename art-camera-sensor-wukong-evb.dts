@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- * base art-camera-sensor-qrd.dts
+ * base art-camera-sensor.dts
  */
 
 /dts-v1/;
@@ -18,8 +18,11 @@
 #include "art-camera-sensor-wukong-common.dtsi"
 / {
 	model = "wukong";
-	compatible = "qcom,art", "qcom,artp", "qcom,art-qrd",
-		"qcom,artp-qrd", "qcom,qrd";
+	compatible = "qcom,art", "qcom,art-rcm", "qcom,artp",
+		"qcom,artp-rcm", "qcom,art-cdp", "qcom,artp-cdp",
+		"qcom,art-mtp", "qcom,art-atp",	"qcom,artp-atp",
+		"qcom,mtp", "qcom,artp-mtp", "qcom,omtp",
+		"qcom,artp-omtp", "qcom,art-omtp", "qcom,rcm";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
-	qcom,board-id = <0x2000B 0>;
+	qcom,board-id = <0x10008 0>;
 };
