@@ -767,3 +767,49 @@
 	};
 
 };
+
+&pcie1 {
+	status = "disabled";
+};
+
+&tlmm {
+        laser_xshut_default: laser_xshut_default {
+		mux {
+			pins = "gpio215";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio215";
+			drive-strength = <2>;
+			output-low;
+		};
+	};
+};
+
+&L2B {
+	regulator-boot-on;
+	regulator-always-on;
+};
+
+&L18B {
+	regulator-boot-on;
+	regulator-always-on;
+};
+
+&i2c14 {
+	status = "ok";
+	clock-frequency = <1000000>;
+
+	vl53lb@29 {
+		status = "ok";
+		compatible = "st,vl53lb";
+		reg = <0x29>;
+		/*pwr-gpios = <&tlmm 23 0>;*/
+		irq-gpios = <&tlmm 222 2>;
+		xshut-gpios = <&tlmm 215 0>;
+		/*sync-gpios = <&tlmm 12 0>;*/
+		pinctrl-names = "default";
+		pinctrl-0 = <&laser_xshut_default>;
+	};
+};
