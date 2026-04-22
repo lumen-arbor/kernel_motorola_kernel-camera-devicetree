@@ -117,6 +117,7 @@
 		gpio-req-tbl-flags = <1 0>;
 		gpio-req-tbl-label = "CAMIF_MCLK1",
 					"CAM_RESET1";
+		hw-standby-needed = <0 0 0 0 0 1>;
 		cci-master = <CCI_MASTER_1>;
 		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK1_CLK>;
 		clock-names = "cam_clk";

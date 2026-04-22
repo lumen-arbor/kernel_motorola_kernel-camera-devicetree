@@ -646,6 +646,33 @@ Image sensor node contains properties of camera image sensor
 	"SET_RATE" clock is enabled and the rate is set to the value specified
 	in the property clock-rates.
 
+- hw-standby-needed
+  Usage: optional
+  Value type: <u32>
+  Definition: Specifies a list of flags that indicate whether the power-on or
+	power-down operation should be skipped for each resource.
+	This property is only required when hardware standby feature is enabled and
+	the sensor supports the hardware standby feature.
+	This list corresponds to all power resources associated with the sensor,
+	including regulators followed by GPIOs. The resources are ordered such that
+	regulator entries appear first, followed by GPIO entries. The array size
+	must match the total number of regulators plus GPIOs.
+	A non-zero value indicates that the corresponding resource should be powered
+	down when the sensor enters hardware standby mode, while a value of zero
+	indicates that the resource should remain powered.
+
+	Example:
+	regulator-names = "cam_vio", "cam_vdig", "cam_vana", "cam_vaf",
+	                  "cam_v_custom1";
+	gpio-req-tbl-label= "CAMIF_MCLK2", "CAM_RESET2";
+	hw-standby-needed = <1 1 1 0 0 0 1>;
+
+	In this example, when the sensor enters hardware standby mode, regulators
+	"cam_vio", "cam_vdig", "cam_vana" and GPIO "CAM_RESET2" are powered down,
+	while the remaining resources remain powered. When the sensor exits hardware
+	standby mode, the same resources "cam_vio", "cam_vdig", "cam_vana" and
+	"CAM_RESET2" are powered up again.
+
 =============================
 ACTUATOR MODULE
 =============================
