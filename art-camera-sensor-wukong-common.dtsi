@@ -775,6 +775,19 @@
 		status = "ok";
 	};
 
+	eeprom_front: qcom,eeprom@1 {
+		cell-index = <1>;
+		reg = <0x50>;
+		compatible = "qcom,cam-i2c-eeprom";
+		cam_v_custom1-supply = <&cam_iovdd_1p2>;
+		regulator-names = "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <50000>;
+		status = "ok";
+	};
+
 	sensor_front: qcom,cam-sensor@1 {
 		cell-index = <1>;
 		reg = <0x10>;
@@ -783,7 +796,7 @@
 		sensor-position-roll = <270>;
 		sensor-position-pitch = <0>;
 		sensor-position-yaw = <0>;
-//		eeprom-src = <&eeprom_front>;
+		eeprom-src = <&eeprom_front>;
 		actuator-src = <&actuator_front>;
 		cam_vio-supply = <&cam2_ldo2>;
 		cam_vdig-supply = <&cam_ldo1>;
