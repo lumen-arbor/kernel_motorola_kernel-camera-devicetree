@@ -191,6 +191,32 @@
 		};
 	};
 
+	cam_oisana_main_en_default: cam_oisana_main_en_default {
+		mux {
+			pins = "gpio206";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio206";
+			bias-pull-down; /* PULL DOWN */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cam_oisvdd_main_en_default: cam_oisvdd_main_en_default {
+		mux {
+			pins = "gpio207";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio207";
+			bias-pull-down; /* PULL DOWN */
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
 };
 
 &pmh0101_flash_led0
@@ -362,6 +388,34 @@
 		vin-supply = <&S4C>;
 	};
 
+	cam_oisana_main: gpio-regulator@11 {
+		compatible = "regulator-fixed";
+		reg = <0x0B 0x00>;
+		regulator-name = "cam_oisana_main";
+		regulator-min-microvolt = <2900000>;
+		regulator-max-microvolt = <2900000>;
+		regulator-enable-ramp-delay = <233>;
+		enable-active-high;
+		gpio = <&tlmm 206 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam_oisana_main_en_default>;
+		vin-supply = <&BOB1>;
+	};
+
+	cam_oisvdd_main: gpio-regulator@12 {
+		compatible = "regulator-fixed";
+		reg = <0x0C 0x00>;
+		regulator-name = "cam_oisvdd_main";
+		regulator-min-microvolt = <3200000>;
+		regulator-max-microvolt = <3200000>;
+		regulator-enable-ramp-delay = <233>;
+		enable-active-high;
+		gpio = <&tlmm 207 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&cam_oisvdd_main_en_default>;
+		vin-supply = <&BOB1>;
+	};
+
 	led_flash_main: qcom,camera-flash@0 {
 		cell-index = <0>;
 		compatible = "qcom,camera-flash";
@@ -431,6 +485,22 @@
 };
 
 &cam_cci0 {
+	i2c_freq_100Khz_cci0: qcom,i2c_standard_mode {
+		hw-scl-stretch-en = <1>;
+	};
+
+	i2c_freq_400Khz_cci0: qcom,i2c_fast_mode {
+		hw-scl-stretch-en = <1>;
+	};
+
+	i2c_freq_custom_cci0: qcom,i2c_custom_mode {
+		hw-scl-stretch-en = <1>;
+	};
+
+	i2c_freq_1Mhz_cci0: qcom,i2c_fast_plus_mode {
+		hw-scl-stretch-en = <1>;
+	};
+
 	actuator_main: qcom,actuator@0 {
 		cell-index = <0>;
 		compatible = "qcom,actuator";
@@ -444,6 +514,23 @@
 		status = "ok";
 	};
 
+	ois_main: qcom,ois@0 {
+		cell-index = <0>;
+		compatible = "qcom,ois";
+		cci-master = <CCI_MASTER_0>;
+		cam_vio-supply = <&cam_iovdd_1p2>;
+		cam_v_custom1-supply = <&cam_oisana_main>;
+		cam_v_custom2-supply = <&cam_oisvdd_main>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		regulator-names = "cam_vio", "cam_v_custom1", "cam_v_custom2";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2900000 3200000>;
+		rgltr-max-voltage = <1200000 2900000 3200000>;
+		rgltr-load-current = <3500 140000 214290>;
+		af-drift-support;
+		status = "ok";
+	};
+
 	sensor_main: qcom,cam-sensor@0 {
 		cell-index = <0>;
 		compatible = "qcom,cam-sensor";
@@ -453,6 +540,7 @@
 		sensor-position-yaw = <180>;
 		actuator-src = <&actuator_main>;
 		led-flash-src = <&led_flash_main>;
+		ois-src = <&ois_main>;
 		cam_vio-supply = <&cam_iovdd_1p2>;
 		cam_vdig-supply = <&cam_dvdd_main>;
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
