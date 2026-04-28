@@ -5,6 +5,21 @@
 
 #include <dt-bindings/msm-camera.h>
 
+&pmk8850_gpios {
+	cam_sensor_mclk0_1p8_active: cam_sensor_mclk0_1p8_active {
+			pins = "gpio8";
+			function = "func2";
+			output-enable;
+			power-source = <0>; /* 1.8 V */
+	};
+
+	cam_sensor_mclk0_1p8_suspend: cam_sensor_mclk0_1p8_suspend {
+			pins = "gpio8";
+			function = "func2";
+			bias-high-impedance;
+	};
+};
+
 &soc {
 	led_flash_triple_rear_wide: qcom,camera-flash1 {
 		cell-index = <1>;
@@ -126,6 +141,396 @@
 		status = "ok";
 	};
 
+	ois_1: qcom,ois5 {
+		cell-index = <5>;
+		compatible = "qcom,ois";
+		cci-master = <CCI_MASTER_0>;
+		cam_vio-supply = <&L4N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000>;
+		rgltr-max-voltage = <1800000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	actuator_1: qcom,actuator5 {
+		cell-index = <5>;
+		compatible = "qcom,actuator";
+		cci-master = <CCI_MASTER_0>;
+		cam_vio-supply = <&L4N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000>;
+		rgltr-max-voltage = <1800000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	eeprom_1: qcom,eeprom5 {
+		cell-index = <5>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&L4N>;
+		cam_v_custom1-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L3M>;
+		regulator-names = "cam_vio", "cam_vana",
+			"cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1200000>;
+		rgltr-max-voltage = <1800000 2800000 1200000>;
+		rgltr-load-current = <20000 200000 10000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_1p8_active
+				&cam_sensor_1p8_rst0_active>;
+		pinctrl-1 = <&cam_sensor_mclk0_1p8_suspend
+				&cam_sensor_1p8_rst0_suspend>;
+		gpios = <&pmh0101_gpios 4 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0>;
+		gpio-req-tbl-flags = <0>;
+		gpio-req-tbl-label = "CAM_RESET0_1P8";
+		cci-master = <CCI_MASTER_0>;
+		clocks = <&rpmhcc RPMH_DIV_CLK1>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	IMX06C_1: qcom,cam-sensor5 {
+		cell-index = <5>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <0>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ois-src = <&ois_1>;
+		eeprom-src = <&eeprom_1>;
+		actuator-src = <&actuator_1>;
+		cam_vio-supply = <&L4N>;
+		cam_v_custom1-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L3M>;
+		regulator-names = "cam_vio", "cam_vana",
+			"cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1800000 2800000 1200000>;
+		rgltr-max-voltage = <1800000 2800000 1200000>;
+		rgltr-load-current = <20000 200000 10000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk0_1p8_active
+				&cam_sensor_1p8_rst0_active>;
+		pinctrl-1 = <&cam_sensor_mclk0_1p8_suspend
+				&cam_sensor_1p8_rst0_suspend>;
+		gpios = <&pmh0101_gpios 4 0>;
+		gpio-reset = <0>;
+		gpio-req-tbl-num = <0>;
+		gpio-req-tbl-flags = <0>;
+		gpio-req-tbl-label = "CAM_RESET0_1P8";
+		cci-master = <CCI_MASTER_0>;
+		clocks = <&rpmhcc RPMH_DIV_CLK1>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	ois_2: qcom,ois6 {
+		cell-index = <6>;
+		compatible = "qcom,ois";
+		cci-master = <CCI_MASTER_1>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	actuator_2: qcom,actuator6 {
+		cell-index = <6>;
+		compatible = "qcom,actuator";
+		cci-master = <CCI_MASTER_1>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	eeprom_2: qcom,eeprom6 {
+		cell-index = <6>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L3M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk1_active
+				&cam_sensor_active_rst1>;
+		pinctrl-1 = <&cam_sensor_mclk1_suspend
+				&cam_sensor_suspend_rst1>;
+		gpios = <&tlmm 90 0>,
+			<&tlmm 15 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK1",
+					"CAM_RESET1";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK1_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	IMX06C_2: qcom,cam-sensor6 {
+		cell-index = <6>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <1>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ois-src = <&ois_2>;
+		eeprom-src = <&eeprom_2>;
+		actuator-src = <&actuator_2>;
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L3M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk1_active
+				&cam_sensor_active_rst1>;
+		pinctrl-1 = <&cam_sensor_mclk1_suspend
+				&cam_sensor_suspend_rst1>;
+		gpios = <&tlmm 90 0>,
+			<&tlmm 15 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK1",
+					"CAM_RESET1";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK1_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+};
+
+&cam_cci1 {
+	ois_3: qcom,ois7 {
+		cell-index = <7>;
+		compatible = "qcom,ois";
+		cci-master = <CCI_MASTER_0>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	actuator_3: qcom,actuator7 {
+		cell-index = <7>;
+		compatible = "qcom,actuator";
+		cci-master = <CCI_MASTER_0>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	eeprom_3: qcom,eeprom7 {
+		cell-index = <7>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L6M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_active
+				&cam_sensor_active_rst2>;
+		pinctrl-1 = <&cam_sensor_mclk2_suspend
+				&cam_sensor_suspend_rst2>;
+		gpios = <&tlmm 91 0>,
+			<&tlmm 3 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2",
+					"CAM_RESET2";
+		cci-master = <CCI_MASTER_0>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	IMX06C_3: qcom,cam-sensor7 {
+		cell-index = <7>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <2>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ois-src = <&ois_3>;
+		eeprom-src = <&eeprom_3>;
+		actuator-src = <&actuator_3>;
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L6M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		aon-camera-id = <AON_CAM2>;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk2_active
+				&cam_sensor_active_rst2>;
+		pinctrl-1 = <&cam_sensor_mclk2_suspend
+				&cam_sensor_suspend_rst2>;
+		gpios = <&tlmm 91 0>,
+			<&tlmm 3 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK2",
+					"CAM_RESET2";
+		cci-master = <CCI_MASTER_0>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK2_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	ois_4: qcom,ois8 {
+		cell-index = <8>;
+		compatible = "qcom,ois";
+		cci-master = <CCI_MASTER_1>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	actuator_4: qcom,actuator8 {
+		cell-index = <8>;
+		compatible = "qcom,actuator";
+		cci-master = <CCI_MASTER_1>;
+		cam_vio-supply = <&L2N>;
+		regulator-names = "cam_vio";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000>;
+		rgltr-max-voltage = <1200000>;
+		rgltr-load-current = <20000>;
+		status = "ok";
+	};
+
+	eeprom_4: qcom,eeprom8 {
+		cell-index = <8>;
+		compatible = "qcom,eeprom";
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L6M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk3_active
+				&cam_sensor_active_rst3>;
+		pinctrl-1 = <&cam_sensor_mclk3_suspend
+				&cam_sensor_suspend_rst3>;
+		gpios = <&tlmm 92 0>,
+			<&tlmm 105 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK3",
+					"CAM_RESET0";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
+
+	IMX06C_4: qcom,cam-sensor8 {
+		cell-index = <8>;
+		compatible = "qcom,cam-sensor";
+		csiphy-sd-index = <3>;
+		sensor-position-roll = <90>;
+		sensor-position-pitch = <0>;
+		sensor-position-yaw = <180>;
+		ois-src = <&ois_4>;
+		eeprom-src = <&eeprom_4>;
+		actuator-src = <&actuator_4>;
+		cam_vio-supply = <&L2N>;
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		cam_vana-supply = <&L6M>;
+		regulator-names = "cam_vio", "cam_vana";
+		rgltr-cntrl-support;
+		rgltr-min-voltage = <1200000 2800000>;
+		rgltr-max-voltage = <1200000 2800000>;
+		rgltr-load-current = <20000 200000>;
+		gpio-no-mux = <0>;
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_mclk3_active
+				&cam_sensor_active_rst3>;
+		pinctrl-1 = <&cam_sensor_mclk3_suspend
+				&cam_sensor_suspend_rst3>;
+		gpios = <&tlmm 92 0>,
+			<&tlmm 105 0>;
+		gpio-reset = <1>;
+		gpio-req-tbl-num = <0 1>;
+		gpio-req-tbl-flags = <1 0>;
+		gpio-req-tbl-label = "CAMIF_MCLK3",
+					"CAM_RESET0";
+		cci-master = <CCI_MASTER_1>;
+		clocks = <&cambistmclkcc CAM_BIST_MCLK_CC_MCLK3_CLK>;
+		clock-names = "cam_clk";
+		clock-cntl-level = "nominal";
+		clock-rates = <19200000>;
+		status = "ok";
+	};
 };
 
 &i2c9 {
