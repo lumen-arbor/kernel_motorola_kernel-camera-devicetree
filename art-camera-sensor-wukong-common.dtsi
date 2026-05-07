@@ -865,11 +865,6 @@
 	};
 };
 
-&L2B {
-	regulator-boot-on;
-	regulator-always-on;
-};
-
 &L18B {
 	regulator-boot-on;
 	regulator-always-on;
@@ -883,7 +878,7 @@
 		status = "ok";
 		compatible = "st,vl53lb";
 		reg = <0x29>;
-		/*pwr-gpios = <&tlmm 23 0>;*/
+		pwr-gpios = <&tlmm 213 0>;
 		irq-gpios = <&tlmm 222 2>;
 		xshut-gpios = <&tlmm 215 0>;
 		/*sync-gpios = <&tlmm 12 0>;*/
