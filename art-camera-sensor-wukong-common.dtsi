@@ -699,14 +699,13 @@
 		compatible = "qcom,ois";
 		cci-master = <CCI_MASTER_0>;
 		cam_vio-supply = <&cam_iovdd_1p2>;            /* VIO 1.2V */
-		cam_v_custom1-supply = <&cam2_ldo2>;          /* VIO 1.8V */
 		cam_v_custom2-supply = <&cam_oisvdd_tele>;    /* OIS VDD  */
 		cam_vaf-supply = <&cam2_ldo3>;                /* AF VDD   */
-		regulator-names = "cam_vio", "cam_v_custom1", "cam_v_custom2", "cam_vaf";
+		regulator-names = "cam_vio", "cam_v_custom2", "cam_vaf";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1200000 1800000 2800000 2800000>;
-		rgltr-max-voltage = <1200000 1800000 2800000 2800000>;
-		rgltr-load-current = <51000 107500 110000 100000>;
+		rgltr-min-voltage = <1200000 2800000 2800000>;
+		rgltr-max-voltage = <1200000 2800000 2800000>;
+		rgltr-load-current = <51000 110000 100000>;
 		status = "ok";
 	};
 
