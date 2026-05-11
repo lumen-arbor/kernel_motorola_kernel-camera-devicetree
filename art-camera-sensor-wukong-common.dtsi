@@ -830,6 +830,24 @@
 		status = "ok";
 	};
 
+	eeprom_uw: qcom,eeprom@2 {
+		cell-index = <2>;
+	        compatible = "qcom,eeprom";
+
+		cam_vio-supply       = <&cam2_ldo2>;
+		cam_v_custom1-supply = <&cam_iovdd_1p2>;
+
+		regulator-names    = "cam_vio",  "cam_v_custom1";
+		rgltr-cntrl-support;
+		rgltr-min-voltage  = <1800000 1200000>;
+		rgltr-max-voltage  = <1800000 1200000>;
+		rgltr-load-current = <4330 4330>;
+
+		cci-master       = <CCI_MASTER_1>;
+
+		status = "ok";
+	};
+
 	sensor_uw: qcom,cam-sensor@2 {
 		cell-index = <2>;
 		compatible = "qcom,cam-sensor";
@@ -837,7 +855,7 @@
 		sensor-position-roll = <90>;
 		sensor-position-pitch = <0>;
 		sensor-position-yaw = <180>;
-		//eeprom-src = <&eeprom_UW>;
+		eeprom-src = <&eeprom_uw>;
 		actuator-src = <&actuator_uw>;
 		led-flash-src = <&led_flash_uw>;
 		cam_vio-supply = <&cam2_ldo2>;
