@@ -790,10 +790,15 @@
 			<&camcc CAM_CC_CSI0PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI0PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -825,10 +830,15 @@
 			<&camcc CAM_CC_CSI1PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI1PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -860,10 +870,15 @@
 			<&camcc CAM_CC_CSI2PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI2PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -895,10 +910,15 @@
 			<&camcc CAM_CC_CSI3PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI3PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -930,10 +950,15 @@
 			<&camcc CAM_CC_CSI4PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI4PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -965,10 +990,15 @@
 			<&camcc CAM_CC_CSI5PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI5PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		clock-rates =
 			<200000000 0 400000000 0>,
+			<200000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
+			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
 		status = "ok";
@@ -987,8 +1017,17 @@
 			"cci_0_clk";
 		clocks = <&camcc CAM_CC_CCI_0_CLK_SRC>,
 			<&camcc CAM_CC_CCI_0_CLK>;
-		clock-rates = <37500000 0>, <37500000 0>, <37500000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs";
+		clock-rates =
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>;
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cci_0_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0 CCI_MASTER_1>;
 		pctrl-map-names = "m0", "m1";
@@ -1074,8 +1113,17 @@
 			"cci_1_clk";
 		clocks = <&camcc CAM_CC_CCI_1_CLK_SRC>,
 			<&camcc CAM_CC_CCI_1_CLK>;
-		clock-rates = <37500000 0>, <37500000 0>, <37500000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs";
+		clock-rates =
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>;
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cci_1_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0 CCI_MASTER_1>;
 		pctrl-map-names = "m0", "m1";
@@ -1161,8 +1209,17 @@
 			"cci_2_clk";
 		clocks = <&camcc CAM_CC_CCI_2_CLK_SRC>,
 			<&camcc CAM_CC_CCI_2_CLK>;
-		clock-rates = <37500000 0>, <37500000 0>, <37500000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs";
+		clock-rates =
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>;
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cci_2_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0 CCI_MASTER_1>;
 		pctrl-map-names = "m0", "m1";
@@ -1598,17 +1655,17 @@
 			<&camcc CAM_CC_PLL0>,
 			<&camcc CAM_CC_QDSS_DEBUG_XO_CLK>;
 		clock-rates =
-			<0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0>,
 			<0 0 0 0 0 56470588 0 0 0 128000000 0 120000000 0 0 0 0 0 0>,
+			<0 0 0 0 0 56470588 0 0 0 128000000 0 160000000 0 0 0 0 0 0>,
+			<0 0 0 0 0 56470588 0 0 0 213333333 0 240000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 56470588 0 0 0 213333333 0 240000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 80000000 0 0 0 300000000 0 320000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 80000000 0 0 0 300000000 0 320000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 80000000 0 0 0 300000000 0 480000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 80000000 0 0 0 400000000 0 480000000 0 0 0 0 0 0>,
-			<0 0 0 0 0 80000000 0 0 0 400000000 0 480000000 0 0 0 0 0 0>,
 			<0 0 0 0 0 80000000 0 0 0 400000000 0 480000000 0 0 0 0 0 0>;
-		clock-cntl-level = "suspend", "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "nominal_l1", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "camnoc_rt_axi_clk_src";
 		domain-id-support-clks = "ife_lite_csid_clk",
 			"ife_lite_ahb", "csid_clk_src", "csid_clk";
@@ -2739,14 +2796,16 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0 0>,
+			<200000000 0 0>,
+			<300000000 0 0>,
 			<300000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "csid_clk_src";
 		clock-control-debugfs = "true";
 		status = "ok";
@@ -2778,14 +2837,16 @@
 			<&camcc CAM_CC_TFE_0_BAYER_CLK>;
 		clock-rates =
 			<0 238200000 0 0 0 0>,
+			<0 238200000 0 0 0 0>,
 			<0 397000000 0 0 0 0>,
+			<0 440000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 630000000 0 0 0 0>,
 			<0 750000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "tfe_0_clk_src";
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
@@ -2814,14 +2875,16 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0 0>,
+			<200000000 0 0>,
+			<300000000 0 0>,
 			<300000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "csid_clk_src";
 		clock-control-debugfs = "true";
 		status = "ok";
@@ -2853,14 +2916,16 @@
 			<&camcc CAM_CC_TFE_1_BAYER_CLK>;
 		clock-rates =
 			<0 238200000 0 0 0 0>,
+			<0 238200000 0 0 0 0>,
 			<0 397000000 0 0 0 0>,
+			<0 440000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 630000000 0 0 0 0>,
 			<0 750000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "tfe_1_clk_src";
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
@@ -2889,14 +2954,16 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0 0>,
+			<200000000 0 0>,
+			<300000000 0 0>,
 			<300000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>,
 			<480000000 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "csid_clk_src";
 		clock-control-debugfs = "true";
 		status = "ok";
@@ -2928,14 +2995,16 @@
 			<&camcc CAM_CC_TFE_2_BAYER_CLK>;
 		clock-rates =
 			<0 238200000 0 0 0 0>,
+			<0 238200000 0 0 0 0>,
 			<0 397000000 0 0 0 0>,
+			<0 440000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 630000000 0 0 0 0>,
 			<0 750000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>,
 			<0 833000000 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "tfe_2_clk_src";
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
@@ -2970,14 +3039,16 @@
 			<&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>;
 		clock-rates =
 			<0 200000000 0 0 0 0>,
+			<0 200000000 0 0 0 0>,
+			<0 300000000 0 0 0 0>,
 			<0 300000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "ife_lite_csid_clk_src";
 		clock-control-debugfs = "true";
 		status = "ok";
@@ -3010,14 +3081,16 @@
 			<&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>;
 		clock-rates =
 			<0 0 0 200000000 0 0>,
+			<0 0 0 200000000 0 0>,
+			<0 0 0 400000000 0 0>,
 			<0 0 0 400000000 0 0>,
 			<0 0 0 400000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "ife_lite_clk_src";
 		clock-control-debugfs = "true";
 		cam_hw_pid = <17>;
@@ -3051,14 +3124,16 @@
 			<&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>;
 		clock-rates =
 			<0 200000000 0 0 0 0>,
+			<0 200000000 0 0 0 0>,
+			<0 300000000 0 0 0 0>,
 			<0 300000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>,
 			<0 480000000 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "ife_lite_csid_clk_src";
 		clock-control-debugfs = "true";
 		status = "ok";
@@ -3091,14 +3166,16 @@
 			<&camcc CAM_CC_CAMNOC_RT_IFE_LITE_CLK>;
 		clock-rates =
 			<0 0 0 200000000 0 0>,
+			<0 0 0 200000000 0 0>,
+			<0 0 0 400000000 0 0>,
 			<0 0 0 400000000 0 0>,
 			<0 0 0 400000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>,
 			<0 0 0 480000000 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs",
-			"svs_l1", "nominal", "turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		src-clock-name = "ife_lite_clk_src";
 		clock-control-debugfs = "true";
 		cam_hw_pid = <18>;
@@ -3124,10 +3201,15 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0>,
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
+			<480000000 0>,
+			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
@@ -3151,10 +3233,15 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0>,
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
+			<480000000 0>,
+			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
@@ -3178,10 +3265,15 @@
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
 		clock-rates =
 			<200000000 0>,
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
+			<480000000 0>,
+			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
@@ -3287,6 +3379,8 @@
 			<&camcc CAM_CC_QDSS_DEBUG_XO_CLK>;
 		clock-rates =
 			<0 345000000 0 0>,
+			<0 345000000 0 0>,
+			<0 500000000 0 0>,
 			<0 500000000 0 0>,
 			<0 600000000 0 0>,
 			<0 770000000 0 0>,
@@ -3298,8 +3392,8 @@
 			<1 CAM_COMMON_ICP_SRC_CLK>,
 			<0 0>,
 			<0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		nrt-device;
 		src-clock-name = "icp_1_clk_src";
 		clock-control-debugfs = "true";
@@ -3343,14 +3437,16 @@
 			<&camcc CAM_CC_IPE_SCALERS_FAST_AHB_CLK>;
 		clock-rates =
 			<0 0 0 246600000 0 0 0 0 0 0>,
+			<0 0 0 246600000 0 0 0 0 0 0>,
+			<0 0 0 411000000 0 0 0 0 0 0>,
 			<0 0 0 411000000 0 0 0 0 0 0>,
 			<0 0 0 475000000 0 0 0 0 0 0>,
 			<0 0 0 575000000 0 0 0 0 0 0>,
 			<0 0 0 675000000 0 0 0 0 0 0>,
 			<0 0 0 825000000 0 0 0 0 0 0>,
 			<0 0 0 825000000 0 0 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		nrt-device;
 		src-clock-name = "ipe_nps_clk_src";
 		clock-control-debugfs = "true";
@@ -3391,14 +3487,16 @@
 			<&camcc CAM_CC_OFE_MP_FAST_AHB_CLK>;
 		clock-rates =
 			<225600000 0 0 0 0 0 0 0 0 0 0>,
+			<300000000 0 0 0 0 0 0 0 0 0 0>,
 			<376000000 0 0 0 0 0 0 0 0 0 0>,
+			<445000000 0 0 0 0 0 0 0 0 0 0>,
 			<500000000 0 0 0 0 0 0 0 0 0 0>,
 			<609000000 0 0 0 0 0 0 0 0 0 0>,
 			<688000000 0 0 0 0 0 0 0 0 0 0>,
 			<841000000 0 0 0 0 0 0 0 0 0 0>,
 			<841000000 0 0 0 0 0 0 0 0 0 0>;
-		clock-cntl-level = "lowsvsd2", "lowsvsd1", "lowsvs", "svs", "svs_l1", "nominal",
-			"turbo";
+		clock-cntl-level = "lowsvsd2", "lowsvsd1_1", "lowsvsd1", "lowsvsd0",
+			"lowsvs", "svs", "svs_l1", "nominal", "turbo";
 		nrt-device;
 		src-clock-name = "ofe_clk_src";
 		clock-control-debugfs = "true";
