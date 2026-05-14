@@ -217,6 +217,192 @@
 		};
 	};
 
+	qup_i2c8_data_overlay: qup-i2c8-data-state-overlay {
+			pins = "gpio0";
+			function = "qup2_se0_l0";
+			bias-disable;
+	};
+
+	qup_i2c8_clk_overlay: qup-i2c8-clk-state-overlay {
+			pins = "gpio1";
+			function = "qup2_se0_l1";
+			bias-disable;
+	};
+
+	qup_i2c8_sleep_overlay: qup-i2c8-sleep-state-overlay {
+			pins = "gpio0", "gpio1";
+			function = "gpio";
+			bias-disable;
+	};
+
+	cci_i2c_sda0_active_overlay: cci_i2c_sda0_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio109";
+			function = "cci_i2c_sda0";
+		};
+
+		config {
+			pins = "gpio109";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_sda0_suspend_overlay: cci_i2c_sda0_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio109";
+			function = "cci_i2c_sda0";
+		};
+
+		config {
+			pins = "gpio109";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl0_active_overlay: cci_i2c_scl0_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio110";
+			function = "cci_i2c_scl0";
+		};
+
+		config {
+			pins = "gpio110";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl0_suspend_overlay: cci_i2c_scl0_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio110";
+			function = "cci_i2c_scl0";
+		};
+
+		config {
+			pins = "gpio110";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_sda2_active_overlay: cci_i2c_sda2_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio113";
+			function = "cci_i2c_sda2";
+		};
+
+		config {
+			pins = "gpio113";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_sda2_suspend_overlay: cci_i2c_sda2_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio113";
+			function = "cci_i2c_sda2";
+		};
+
+		config {
+			pins = "gpio113";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl2_active_overlay: cci_i2c_scl2_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio114";
+			function = "cci_i2c_scl2";
+		};
+
+		config {
+			pins = "gpio114";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl2_suspend_overlay: cci_i2c_scl2_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio114";
+			function = "cci_i2c_scl2";
+		};
+
+		config {
+			pins = "gpio114";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_sda5_active_overlay: cci_i2c_sda5_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio115";
+			function = "cci_i2c_sda5";
+		};
+
+		config {
+			pins = "gpio115";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_sda5_suspend_overlay: cci_i2c_sda5_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio115";
+			function = "cci_i2c_sda5";
+		};
+
+		config {
+			pins = "gpio115";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl5_active_overlay: cci_i2c_scl5_active_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio116";
+			function = "cci_i2c_scl5";
+		};
+
+		config {
+			pins = "gpio116";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
+	cci_i2c_scl5_suspend_overlay: cci_i2c_scl5_suspend_overlay {
+		mux {
+			/* CLK, DATA */
+			pins = "gpio116";
+			function = "cci_i2c_scl5";
+		};
+
+		config {
+			pins = "gpio116";
+			bias-disable;
+			drive-strength = <2>; /* 2 MA */
+		};
+	};
+
 };
 
 &pmh0101_flash_led0
@@ -444,6 +630,9 @@
 };
 
 &cam_cci2 {
+	pinctrl-2 = <&cci_i2c_scl5_active_overlay &cci_i2c_sda5_active_overlay>;
+	pinctrl-3 = <&cci_i2c_scl5_suspend_overlay &cci_i2c_sda5_suspend_overlay>;
+
 	eeprom_evs: qcom,eeprom@4 {
 		cell-index = <4>;
 		compatible = "qcom,eeprom";
@@ -521,6 +710,9 @@
 };
 
 &cam_cci0 {
+	pinctrl-0 = <&cci_i2c_scl0_active_overlay &cci_i2c_sda0_active_overlay>;
+	pinctrl-1 = <&cci_i2c_scl0_suspend_overlay &cci_i2c_sda0_suspend_overlay>;
+
 	i2c_freq_100Khz_cci0: qcom,i2c_standard_mode {
 		hw-scl-stretch-en = <1>;
 	};
@@ -682,6 +874,9 @@
 };
 
 &cam_cci1 {
+	pinctrl-0 = <&cci_i2c_scl2_active_overlay &cci_i2c_sda2_active_overlay>;
+	pinctrl-1 = <&cci_i2c_scl2_suspend_overlay &cci_i2c_sda2_suspend_overlay>;
+
 	eeprom_tele: qcom,eeprom@3 {
 		cell-index = <3>;
 		reg = <0x3>;
@@ -771,6 +966,9 @@
 };
 
 &i2c8{
+	pinctrl-0 = <&qup_i2c8_data_overlay>, <&qup_i2c8_clk_overlay>;
+	pinctrl-1 = <&qup_i2c8_sleep_overlay>;
+
 	qcom,high-perf;
 	clock-frequency = <1000000>;
 	qcom,pm-ctrl-client;
