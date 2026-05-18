@@ -403,6 +403,21 @@
 		};
 	};
 
+	qup_i2c14_data_overlay: qup-i2c14-data-state-overlay {
+		pins = "gpio8";
+		function = "qup3_se1_l0";
+		bias-disable;
+	};
+	qup_i2c14_clk_overlay: qup-i2c14-clk-state-overlay {
+		pins = "gpio9";
+		function = "qup3_se1_l1";
+		bias-disable;
+	};
+	qup_i2c14_sleep_overlay: qup-i2c14-sleep-state-overlay {
+		pins = "gpio8", "gpio9";
+		function = "gpio";
+		bias-disable;
+	};
 };
 
 &pmh0101_flash_led0
@@ -1087,6 +1102,8 @@
 };
 
 &i2c14 {
+	pinctrl-0 = <&qup_i2c14_data_overlay>, <&qup_i2c14_clk_overlay>;
+	pinctrl-1 = <&qup_i2c14_sleep_overlay>;
 	status = "ok";
 	clock-frequency = <1000000>;
 
