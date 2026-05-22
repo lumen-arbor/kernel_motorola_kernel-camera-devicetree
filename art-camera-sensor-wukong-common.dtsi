@@ -754,6 +754,7 @@
 		rgltr-min-voltage = <3000000>;
 		rgltr-max-voltage = <3000000>;
 		rgltr-load-current = <103360>;
+		af-drift-support;
 		status = "ok";
 	};
 
