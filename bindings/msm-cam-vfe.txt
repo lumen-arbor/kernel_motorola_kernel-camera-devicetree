@@ -132,6 +132,11 @@ Optional properties:
   Value type: <u32>
   Definition: HW unique Pid values
 
+- ipcc_info:
+  Usage: required if hw fencing is enabled
+  Value type: <u32>
+  Definition: IPCC client id, protocol id and destination client id
+
 - vmrm-resource-ids
   Usage: optional
   Value type: <u32>
@@ -178,6 +183,7 @@ cam_vfe0: qcom,ife0@ac62000 {
 	clock-rates-option = <594000000>;
 	ubwc-static-cfg = <0x1026 0x1036>;
 	cam_hw_pid = <16 28 20 8>;
+	ipcc_info = <128 4 46>;
 	status = "ok";
 	vmrm-resource-ids = <20 20 20>;
 };

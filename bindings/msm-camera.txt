@@ -21,6 +21,8 @@ Required properties:
   Definition: heap size used for session based allocations. These allocations must be freed at the
     end of session and the session-heap memory will be released to PVM at the end of usecase.
 
+- hw_fencing_en : specify if hw fencing need to be enabled
+
 Example:
 
 	qcom,cam-req-mgr {
@@ -37,5 +39,6 @@ Example:
 
    qcom,cam-sync {
        compatible = "qcom,cam-sync";
+       hw_fencing_en;
        status = "ok";
    };
