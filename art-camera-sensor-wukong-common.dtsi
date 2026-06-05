@@ -422,15 +422,15 @@
 
 &pmh0101_flash_led0
 {
-	led-max-microamp = <50000>;
-	flash-max-microamp = <600000>;
+	led-max-microamp = <75000>;
+	flash-max-microamp = <650000>;
 	flash-max-timeout-us = <500000>;
 };
 
 &pmh0101_flash_led1
 {
-	led-max-microamp = <50000>;
-	flash-max-microamp = <600000>;
+	led-max-microamp = <75000>;
+	flash-max-microamp = <650000>;
 	flash-max-timeout-us = <500000>;
 };
 
