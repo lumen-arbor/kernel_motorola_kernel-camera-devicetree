@@ -15,7 +15,9 @@ dtbo-$(CONFIG_ARCH_ART)   += art-camera-sensor.dtbo \
 	arth-camera-sensor.dtbo     \
 	pebble-camera-sensor.dtbo
 
-dtbo-$(CONFIG_ARCH_COAST)  += coast-camera.dtbo
+dtbo-$(CONFIG_ARCH_COAST)  += coast-camera.dtbo \
+	coast-camera-sensor-mtp.dtbo \
+	coast-camera-sensor-cdp.dtbo
 
 ifeq ($(ENABLE_CAMERA_CPP_OVERLAY_DEV),true)
 dtbo-$(CONFIG_ARCH_ART) += art-camera-cpp.dtbo \
