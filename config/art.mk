@@ -3,19 +3,20 @@
 
 ENABLE_CAMERA_CPP_OVERLAY_DEV ?= false
 
+CONFIG_YES=y
+
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),$(CONFIG_YES))
+dtbo-$(CONFIG_ARCH_ART)  := art-camera.dtbo \
+	art-camera-v2.dtbo
+dtbo-$(CONFIG_WUKONG_DTB) += art-camera-sensor-wukong-evb.dtbo
+
+else
 dtbo-$(CONFIG_ARCH_ART)   += art-camera.dtbo \
 	art-camera-v2.dtbo \
 	artl-camera.dtbo \
 	arth-camera.dtbo \
 	pebble-camera.dtbo
-CONFIG_YES=y
 
-ifeq ($(CONFIG_MMI_DEVICE_DTBS),$(CONFIG_YES))
-dtbo-$(CONFIG_ARCH_ART)  := art-camera.dtbo
-
-dtbo-$(CONFIG_WUKONG_DTB) += art-camera-sensor-wukong-evb.dtbo
-
-else
 dtbo-$(CONFIG_ARCH_ART)   += art-camera-sensor.dtbo \
 	art-camera-sensor-qrd.dtbo  \
 	artl-camera-sensor.dtbo     \
