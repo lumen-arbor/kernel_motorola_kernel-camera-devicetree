@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/clock/qcom,coast-gcc.h>
+#include <dt-bindings/clock/qcom,coast-camcc.h>
+#include <dt-bindings/clock/qcom,coast-cambistmclkcc.h>
+#include <dt-bindings/interconnect/qcom,coast.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+#include "coast-camera-sensor-mtp.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. Coast QRD";
+	compatible = "qcom,coast", "qcom,coast-qrd", "qcom,coastp",
+		"qcom,coastp-qrd", "qcom,qrd";
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
+	qcom,board-id = <0x1000b 0>;
+};
