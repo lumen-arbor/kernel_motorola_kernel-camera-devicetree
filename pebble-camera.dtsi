@@ -1352,6 +1352,7 @@
 			<&mmss_noc MASTER_CAMNOC_NRT_ICP_SF
 				&mc_virt SLAVE_EBI1>;
 		rpmh-bcm-info = <13 0x4 0x800 0 4>;
+		enable-nrt-qos;
 		client-id-based;
 		client-names =
 			"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4",
@@ -2101,7 +2102,9 @@
 				rt-rd0 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD0>;
 					node-name = "RT2-TFE_STATS_C2PA_IFE_LITE";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x3>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-cells = <2>;
 				};
 			};
@@ -2116,7 +2119,7 @@
 						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
@@ -2128,31 +2131,31 @@
 						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-wr2 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR2>;
 					node-name = "NRT_WR2-IPE_IMAGE_WR_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
-						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-wr3 {
 					niu-index = <CAM_CPAS_NIU_INDEX_WR3>;
 					node-name = "NRT_WR3-IPE_STATS_WR_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
-						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1020>;
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
+						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1030>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x30>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
@@ -2161,6 +2164,9 @@
 					node-name = "NRT_RD0-CDM_IPE_SQPF_OFE_RD";
 					qos-values = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-rd1 {
@@ -2171,6 +2177,9 @@
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x14141414>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x14141414>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-rd2 {
@@ -2178,16 +2187,10 @@
 					node-name = "NRT_RD2-OFE_SQPF_RD_0";
 					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
 						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
@@ -2196,52 +2199,34 @@
 					node-name = "NRT_RD3-OFE_RD_1";
 					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
 						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x44443333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-rd4 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD4>;
 					node-name = "NRT_RD4-IPE_RD_0";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
 						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
 				nrt-rd5 {
 					niu-index = <CAM_CPAS_NIU_INDEX_RD5>;
 					node-name = "NRT_RD5-IPE_RD_1";
-					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33332222>,
+					qos-values = <CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_LOW 0x33333333>,
 						<CAM_CPAS_NIU_REG_INDEX_PRIORITY_LUT_HIGH 0x43333333>,
-						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1002>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+						<CAM_CPAS_NIU_REG_INDEX_URGENCY 0x1003>;
 					qos-values-cells = <2>;
 
-					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_MAINCTL 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x0>,
-						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x0>;
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x3>;
 					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 
@@ -2253,6 +2238,9 @@
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_LOW 0x10101010>,
 						<CAM_CPAS_NIU_REG_INDEX_QOSGEN_SHAPING_HIGH 0x10101010>;
 					qos-values-cells = <2>;
+
+					qos-values-nrt-dyn-disable = <CAM_CPAS_NIU_REG_INDEX_URGENCY 0x22>;
+					qos-values-nrt-dyn-disable-cells = <2>;
 				};
 			};
 		};
