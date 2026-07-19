@@ -16,5 +16,6 @@ dtbo-$(CONFIG_ARCH_ART)   += art-camera-sensor.dtbo \
 	pebble-camera-sensor.dtbo
 
 ifeq ($(ENABLE_CAMERA_CPP_OVERLAY_DEV),true)
-dtbo-$(CONFIG_ARCH_ART) += art-camera-cpp.dtbo
+dtbo-$(CONFIG_ARCH_ART) += art-camera-cpp.dtbo \
+	pebble-camera-cpp.dtbo
 endif

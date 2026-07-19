@@ -1724,6 +1724,7 @@
 			<&mmss_noc MASTER_CAMNOC_NRT_ICP_SF
 				&mc_virt SLAVE_EBI1>;
 		rpmh-bcm-info = <13 0x4 0x800 0 4>;
+		enable-nrt-qos;
 		client-id-based;
 		client-names =
 			"csiphy0", "csiphy1", "csiphy2", "csiphy3", "csiphy4", "csiphy5",
