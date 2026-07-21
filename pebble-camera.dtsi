@@ -583,6 +583,7 @@
 
 	cam_sync: qcom,cam-sync {
 		compatible = "qcom,cam-sync";
+		hw_fencing_en;
 		status = "ok";
 	};
 
@@ -964,13 +965,34 @@
 				/* IO region is approximately 64 GB */
 				iova-mem-region-io {
 					iova-region-name = "io";
-					/* start address: 0x100000 */
+					/* start address: 0xEC0000 */
 					/* leaving 1 MB pad at start  */
-					iova-region-start = <0x0 0x100000>;
+					iova-region-start = <0x0 0xEC0000>;
 					/* Length: 0xfffe00000 */
 					/* leaving 1 MB pad at end */
 					iova-region-len = <0xf 0xffe00000>;
 					iova-region-id = <0x3>;
+					status = "ok";
+				};
+
+				/* Used for HW fence queues */
+				iova-mem-fence-queue-region {
+					/* Fence queue region is approximately 10 MB */
+					iova-region-name = "fence_queue";
+					iova-region-start = <0x0 0x4C0000>;
+					iova-region-len = <0x0 0xA00000>;
+					iova-region-id = <0x8>;
+					status = "ok";
+				};
+
+				/* Phy-addr can be found in IPC_ROUTER_TOP section */
+				iova-mem-device-region {
+					/* Device IPC region is approximately 3.7MB */
+					iova-region-name = "device";
+					iova-region-start = <0x0 0x100000>;
+					iova-region-len = <0x0 0x3C0000>;
+					iova-region-id = <0x7>;
+					phy-addr = <0x01100000>;
 					status = "ok";
 				};
 			};
@@ -1366,6 +1388,7 @@
 		sys-cache-uids = <71 72 72 92 92 93>;
 		sys-cache-concur = <1 1 1 1 1 1>;
 		enable-cam-drv = <(CAM_DDR_DRV | CAM_CLK_DRV)>;
+		cam_hw_fuse = <12 0x221C8148 0x200000 0 0>;
 		status = "ok";
 
 		camera-bus-nodes {
@@ -2461,6 +2484,7 @@
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
 		cam_hw_pid = <5 8 11 14>;
+		ipcc_info = <12 4 24>;
 		status = "ok";
 	};
 
@@ -2530,6 +2554,7 @@
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
 		cam_hw_pid = <6 9 12 15>;
+		ipcc_info = <13 4 24>;
 		status = "ok";
 	};
 
@@ -2598,6 +2623,7 @@
 		src-clock-name = "tfe_2_clk_src";
 		clock-control-debugfs = "true";
 		ubwc-static-cfg = <0x1026 0x1036>;
+		ipcc_info = <14 4 24>;
 		cam_hw_pid = <7 10 13 16>;
 		status = "ok";
 	};
@@ -2674,6 +2700,7 @@
 		src-clock-name = "ife_lite_clk_src";
 		clock-control-debugfs = "true";
 		cam_hw_pid = <17>;
+		ipcc_info = <15 4 24>;
 		status = "ok";
 	};
 
@@ -2749,6 +2776,7 @@
 		src-clock-name = "ife_lite_clk_src";
 		clock-control-debugfs = "true";
 		cam_hw_pid = <18>;
+		ipcc_info = <16 4 24>;
 		status = "ok";
 	};
 
