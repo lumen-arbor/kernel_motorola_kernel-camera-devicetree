@@ -620,8 +620,10 @@
 			<&camcc CAM_CC_CSI0PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI0PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
@@ -654,8 +656,10 @@
 			<&camcc CAM_CC_CSI1PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI1PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
@@ -688,8 +692,10 @@
 			<&camcc CAM_CC_CSI2PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI2PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
@@ -722,8 +728,10 @@
 			<&camcc CAM_CC_CSI3PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI3PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
@@ -756,8 +764,10 @@
 			<&camcc CAM_CC_CSI4PHYTIMER_CLK_SRC>,
 			<&camcc CAM_CC_CSI4PHYTIMER_CLK>;
 		src-clock-name = "cphy_rx_clk_src";
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0 400000000 0>,
+			<300000000 0 400000000 0>,
 			<300000000 0 400000000 0>,
 			<480000000 0 400000000 0>,
 			<480000000 0 400000000 0>;
@@ -777,8 +787,12 @@
 			"cci_0_clk";
 		clocks = <&camcc CAM_CC_CCI_0_CLK_SRC>,
 			<&camcc CAM_CC_CCI_0_CLK>;
-		clock-rates = <37500000 0>, <37500000 0>;
-		clock-cntl-level = "lowsvsd1", "lowsvs";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs";
+		clock-rates =
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>;
 		src-clock-name = "cci_0_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0 CCI_MASTER_1>;
 		pctrl-map-names = "m0", "m1";
@@ -864,8 +878,12 @@
 			"cci_1_clk";
 		clocks = <&camcc CAM_CC_CCI_1_CLK_SRC>,
 			<&camcc CAM_CC_CCI_1_CLK>;
-		clock-rates = <37500000 0>, <37500000 0>;
-		clock-cntl-level = "lowsvsd1", "lowsvs";
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs";
+		clock-rates =
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>,
+			<37500000 0>;
 		src-clock-name = "cci_1_clk_src";
 		pctrl-idx-mapping = <CCI_MASTER_0 CCI_MASTER_1>;
 		pctrl-map-names = "m0", "m1";
@@ -2791,11 +2809,13 @@
 		clocks =
 			<&camcc CAM_CC_CPHY_RX_CLK_SRC>,
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
@@ -2817,11 +2837,13 @@
 		clocks =
 			<&camcc CAM_CC_CPHY_RX_CLK_SRC>,
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
@@ -2843,11 +2865,13 @@
 		clocks =
 			<&camcc CAM_CC_CPHY_RX_CLK_SRC>,
 			<&camcc CAM_CC_CSID_CSIPHY_RX_CLK>;
+		clock-cntl-level = "lowsvsd1_1", "lowsvsd1", "lowsvsd0", "lowsvs", "nominal";
 		clock-rates =
+			<200000000 0>,
+			<300000000 0>,
 			<300000000 0>,
 			<480000000 0>,
 			<480000000 0>;
-		clock-cntl-level = "lowsvsd1", "lowsvs", "nominal";
 		src-clock-name = "cphy_rx_clk_src";
 		status = "ok";
 	};
