@@ -1737,6 +1737,7 @@
 		sys-cache-uids = <71 72 72 92 92 93>;
 		sys-cache-concur = <1 1 1 1 1 1>;
 		enable-cam-drv = <(CAM_DDR_DRV | CAM_CLK_DRV)>;
+		cam_hw_fuse = <12 0x221C8148 0x200000 0 0>;
 		status = "ok";
 
 		camera-bus-nodes {
