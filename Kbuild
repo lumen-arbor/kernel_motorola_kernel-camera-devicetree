@@ -52,6 +52,10 @@ ifeq ($(CONFIG_ARCH_COAST), y)
 export CONFIG_ARCH_COAST=y
 endif
 
+ifeq ($(CONFIG_ARCH_ART), y)
+export CONFIG_ARCH_ART=y
+endif
+
 # Since Kernel SI can support multiple ARCH's this allows only the current selected target ARCH
 # to compile.
 ifeq ($(CAMERA_TARGET_EXISTS), y)
