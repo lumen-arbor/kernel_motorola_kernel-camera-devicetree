@@ -1115,6 +1115,7 @@
 	pinctrl-0 = <&qup_i2c14_data_overlay>, <&qup_i2c14_clk_overlay>;
 	pinctrl-1 = <&qup_i2c14_sleep_overlay>;
 	status = "ok";
+	qcom,bus-recovery;
 	clock-frequency = <1000000>;
 
 	vl53lb@29 {
