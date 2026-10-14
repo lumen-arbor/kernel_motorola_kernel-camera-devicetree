@@ -18,6 +18,7 @@
 #include "art-camera-sensor-wukong-common.dtsi"
 
 #define WUKONG_RADIO_NA 2
+#define WUKONG_RADIO_JP 3
 
 / {
 	model = "wukong";
@@ -28,5 +29,6 @@
 		"qcom,artp-omtp", "qcom,art-omtp", "qcom,rcm";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
     qcom,board-id = <0x41 0x9100>, <(WUKONG_RADIO_NA << 8 | 0x41) 0x9100>,
-                    <0x41 0xB200>, <(WUKONG_RADIO_NA << 8 | 0x41) 0xB200>;
+                    <0x41 0xB200>, <(WUKONG_RADIO_NA << 8 | 0x41) 0xB200>,
+                    <(WUKONG_RADIO_JP << 8 | 0x41) 0xB200>;
 };
