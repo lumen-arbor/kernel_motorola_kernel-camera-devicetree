@@ -1,3 +1,5 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@rules_devicetree//devicetree:dtbo.bzl", "dtbo")
 load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
 load(":define_targets.bzl", "define_all_targets")
 
@@ -14,3 +16,31 @@ devicetree_library(
 )
 
 define_all_targets()
+
+# The overlays this repository's Kbuild builds for wukong
+# (CONFIG_ARCH_ART, CONFIG_MMI_DEVICE_DTBS and CONFIG_WUKONG_DTB).
+WUKONG_DTBOS = [
+    "art-camera",
+    "art-camera-sensor-wukong-evb",
+    "art-camera-v2",
+]
+
+[copy_file(
+    name = "wukong_{}_dtso".format(name),
+    src = name + ".dts",
+    out = "wukong/{}.dtso".format(name),
+) for name in WUKONG_DTBOS]
+
+[dtbo(
+    name = "wukong_{}".format(name),
+    srcs = [":wukong_{}_dtso".format(name)],
+    out = "wukong/{}.dtbo".format(name),
+    dtcopts = ["-@"],
+    deps = [":all_camera_dtsi"],
+) for name in WUKONG_DTBOS]
+
+filegroup(
+    name = "wukong_dtbos",
+    srcs = [":wukong_{}".format(name) for name in WUKONG_DTBOS],
+    visibility = ["//soc-repo:__pkg__"],
+)
